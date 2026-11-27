@@ -1,0 +1,25 @@
+# 仅供文档说明使用的示例。只能填写已明确授权的评估范围。
+# 以下地址为文档示例保留地址，不是实际评估目标。
+engagement:
+  # 项目名称；示例值可替换为实际项目名称。
+  name: "授权评估示例项目"
+  # 授权文件编号或引用；请替换为实际审批记录。
+  authorization_reference: "请替换为授权文件编号"
+  window:
+    # 评估开始时间，使用 ISO 8601 格式并注明时区。
+    start: "YYYY-MM-DDTHH:MM:SSZ"
+    # 评估结束时间，使用 ISO 8601 格式并注明时区。
+    end: "YYYY-MM-DDTHH:MM:SSZ"
+
+scope:
+  # 示例网段；仅用于说明配置格式，不代表实际授权范围。
+  example_networks:
+    - "192.0.2.0/24"
+  # 不得进行评估的资产或范围。
+  exclusions: []
+
+limits:
+  # 示例运行模式；documentation-only 表示仅作文档展示，不用于实际执行。
+  mode: "documentation-only"
+  # 是否允许侵入式验证；false 表示不允许。
+  intrusive_validation: false
