@@ -101,6 +101,23 @@ pentest:
   # L2 受控验证的单独授权引用；留空表示未取得，禁止任何验证类用例。
   l2_validation_authorization: ""
 
+# 漏洞安全测试模块（17）配套信息；按目标信息与资源内容按需启用，详见技能内 selection-guide.md。
+vulnerability_testing:
+  # 是否启用按需漏洞类型测试模块。
+  enabled: false
+  # 本次启用的漏洞类型 ID（VT-01 ～ VT-16，见 taxonomy.md）；未列入的类型不启用。
+  selected_types: []       # 例如 ["VT-01", "VT-03", "VT-08"]
+  # 选择依据：逐类写明触发信号 / 不启用原因，随启用清单一并归档。
+  selection_basis: ""
+  # DoS 相关漏洞测试（VT-09）：默认禁用，启用须同时满足三项前置条件。
+  dos_testing:
+    # 默认 false；仅授权文件明确允许负载 / DoS 测试时改为 true。
+    allowed: false
+    # 单独授权引用；留空表示未取得，VT-09 一律禁用。
+    authorization_reference: ""
+    # 验证须全程人工执行、证明即止、异常即停；不得改为 false。
+    manual_only: true
+
 # 证据索引（规范见 evidence/README.md）配套信息。
 evidence:
   # 索引格式：manifest.csv 或 index.md。
