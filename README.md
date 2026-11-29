@@ -17,11 +17,14 @@
 - `skills/` — 各阶段的任务指引和流程检查清单。
 - `templates/` — 授权范围及报告模板。
 - `config/` — 示例配置，使用仅供文档示例的地址。
+- `docs/` — 使用手册与团队文档（见 `docs/usage-guide.md`）。
 - `tools/` — 组织批准工具的集成说明。
 - `scripts/` — 用于存放安全的管理辅助脚本；当前不包含扫描或漏洞利用自动化脚本。
 - `evidence/` — 用于存放评估证据；请勿提交敏感数据。
 
 ## 建议流程
+
+完整的阶段流程、可选阶段取舍、与 AI 智能体的协作方式和新上手路径，请参阅 `docs/usage-guide.md`。
 
 1. 填写 `templates/authorization-scope.md` 并取得授权。
 2. 遵循 `skills/` 中关于授权范围和停止条件的指引。
