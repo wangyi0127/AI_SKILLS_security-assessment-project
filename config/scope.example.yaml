@@ -1,6 +1,6 @@
 # 仅供文档说明使用的示例。只能填写已明确授权的评估范围。
 # 以下地址为文档示例保留地址，不是实际评估目标。
-# 各配置段与 skills/ 下的技能文档对应；填写后的实际配置随授权文件一并归档，
+# 各配置段与 skills/ 下的新结构对应；填写后的实际配置随授权文件一并归档，
 # 敏感值（凭据、令牌、密钥）不得写入本文件。
 
 engagement:
@@ -9,118 +9,87 @@ engagement:
   # 授权文件编号或引用；请替换为实际审批记录。
   authorization_reference: "请替换为授权文件编号"
   window:
-    # 评估开始时间，使用 ISO 8601 格式并注明时区。
     start: "YYYY-MM-DDTHH:MM:SSZ"
-    # 评估结束时间，使用 ISO 8601 格式并注明时区。
     end: "YYYY-MM-DDTHH:MM:SSZ"
 
 scope:
   # 示例网段；仅用于说明配置格式，不代表实际授权范围。
   example_networks:
     - "192.0.2.0/24"
-  # 不得进行评估的资产或范围。
   exclusions: []
 
 limits:
-  # 示例运行模式；documentation-only 表示仅作文档展示，不用于实际执行。
+  # documentation-only 表示仅作文档展示，不用于实际执行。
   mode: "documentation-only"
-  # 是否允许侵入式验证；false 表示不允许。侵入式验证须单独书面授权并在隔离环境执行。
+  # 侵入式验证须单独书面授权并在隔离环境执行。
   intrusive_validation: false
 
-# 可选阶段开关；true 表示本次评估启用该技能，未列出的默认关闭。
-optional_stages:
-  threat_modeling: false        # skills/05-threat-modeling
-  config_baseline: false        # skills/06-config-baseline
-  dependency_review: false      # skills/07-dependency-review
-  report_quality_check: false   # skills/08-report-quality
-  remediation_tracking: false   # skills/09-remediation-tracking
+# 任务类型（用户二选一或组合）；对应 skills/tasks/。
+task_profile:
+  # 漏洞扫描 → tasks/vulnerability-scanning.md
+  vulnerability_scanning:
+    enabled: false
+    # 扫描级别：L0 被动 / L1 主动（扫描不含 L2）。
+    level: "L1"
+    approved_scanner_reference: ""
+  # 漏洞测试 → tasks/vulnerability-testing.md
+  vulnerability_testing:
+    enabled: false
+    # 默认级别；L2 用例须单独授权，不因此处配置而自动升级。
+    level: "L1"
+  # 渗透测试 → tasks/penetration-testing.md
+  penetration_testing:
+    enabled: false
+    # 授权强度：L0 被动侦察 / L1 主动探测 / L2 受控验证。
+    authorization_level: "L0"
+    # L2 受控验证的单独授权引用；留空表示未取得，禁止任何验证类用例。
+    l2_validation_authorization: ""
 
-# 威胁建模（05）配套信息；输入仅限所有者提供或授权允许的被动信息源。
-threat_modeling:
-  # 架构、数据流与信任边界信息的提供方。
-  architecture_info_source: "由资产所有者提供"
-  # 威胁清单核实人（资产所有者代表）；核实后才作为后续阶段输入。
-  reviewer: ""
-  # 信息缺失时记录为待确认项；必须为 true，不自行推断补全模型。
-  mark_missing_as_unconfirmed: true
-
-# 配置基线核查（06）配套信息。
-config_baseline:
-  # 组织批准的基线标准名称与版本，用于追溯。
-  baseline_standard: "请填写基线标准名称"
-  baseline_version: "请填写版本号"
-  # 配置信息来源：owner_export（所有者导出）或 snapshot（快照）。
-  config_source: "owner_export"
-  # 是否允许凭据登录读取配置；默认 false，除非授权明确允许且由人工执行。
-  allow_authenticated_read: false
-
-# 依赖与供应链审查（07）配套信息；全程离线，不在目标环境安装或运行组件。
-dependency_review:
-  # 依赖清单或 SBOM 的来源与生成信息，用于追溯。
-  sbom_source: "由资产所有者提供"
-  sbom_tool: "请填写生成工具及版本"
-  sbom_generated_at: "YYYY-MM-DDTHH:MM:SSZ"
-  # 组织批准的公开漏洞信息源；仅做公告匹配，不获取或运行利用代码。
-  vulnerability_sources:
-    - "组织批准的公开漏洞公告库"
-
-# 报告质量校验（08）配套信息。
-report_quality_check:
-  # 校验记录归档位置；随报告一并按保留策略处置。
-  record_location: "随评估报告归档"
-
-# 整改跟踪与复盘（09）配套信息。
-remediation_tracking:
-  # 整改跟踪登记位置。
-  tracking_location: "由评估负责人指定并登记于证据索引"
-  # 复测授权引用；留空表示尚未取得复测授权，不得执行任何复测活动。
-  retest_authorization_reference: ""
-  # 是否已建立「已接受风险」登记（接受人和依据）；每项接受风险单独记录。
-  risk_acceptance_recorded: false
-
-# 渗透测试能力域（10-16）配套信息；仅授权范围内使用，敏感值不得写入本文件。
-pentest:
-  # 是否启用渗透测试能力域。
-  enabled: false
-  # 授权强度分级：L0 被动侦察 / L1 主动探测 / L2 受控验证；
-  # L2 须单独书面授权并在隔离环境由人工执行。
-  authorization_level: "L0"
-  # 目标类型与清单；逐项登记，边界校验以授权文件为准。
-  targets:
+# 目标类型（按用户输入加载）；对应 skills/targets/。
+targets:
+  # 域名 / IP / IP 段 → targets/domain-ip.md
+  domain_ip:
     domains: []        # 域名及明确列入授权的子域
     networks: []       # IP / CIDR 段，逐地址校验边界
-    web_urls: []       # WEB 系统链接及允许的路径边界
-    api_endpoints: []  # API 端点及版本
-    mobile_apps: []    # APP 包名 / Bundle ID 及版本
-  # 速率与并发限制；未注明时按组织批准默认值执行。
+  # WEB 系统 → targets/web.md
+  web_urls: []         # WEB 链接及允许的路径边界
+  # WEB API → targets/api.md
+  api_endpoints: []    # 端点及版本边界
+  # 移动 APP → targets/mobile.md
+  mobile_apps: []      # 包名 / Bundle ID 及版本
+  # 通用执行约束。
   rate_limit: "按组织批准默认值"
-  # 组织批准工具清单的引用（工具名称与版本另行登记）。
   approved_tools_reference: ""
-  # 是否已提供专门测试账户；不使用真实用户数据。
-  test_accounts_provided: false
-  # L2 受控验证的单独授权引用；留空表示未取得，禁止任何验证类用例。
-  l2_validation_authorization: ""
+  test_accounts_provided: false   # 专门测试账户；不使用真实用户数据
 
-# 漏洞安全测试模块（17）配套信息；按目标信息与资源内容按需启用，详见技能内 selection-guide.md。
-vulnerability_testing:
-  # 是否启用按需漏洞类型测试模块。
-  enabled: false
-  # 本次启用的漏洞类型 ID（VT-01 ～ VT-16，见 taxonomy.md）；未列入的类型不启用。
-  selected_types: []       # 例如 ["VT-01", "VT-03", "VT-08"]
+# 可选分析（对应 skills/common/threat-modeling.md）。
+analysis:
+  threat_modeling: false
+  architecture_info_source: "由资产所有者提供"
+  reviewer: ""
+  mark_missing_as_unconfirmed: true
+
+# 漏洞测试技术选择（对应 skills/tasks/vulnerability-testing.md 与 skills/techniques/）。
+technique_selection:
+  # 本次启用的技术 ID（见 techniques/README.md）；未列入的不启用。
+  enabled_techniques: []   # 例如 ["frontend-directory", "access-auth"]
   # 选择依据：逐类写明触发信号 / 不启用原因，随启用清单一并归档。
   selection_basis: ""
-  # DoS 相关漏洞测试（VT-09）：默认禁用，启用须同时满足三项前置条件。
+  # DoS 类（techniques/dos.md）默认禁用；启用须同时满足三项前置条件。
   dos_testing:
-    # 默认 false；仅授权文件明确允许负载 / DoS 测试时改为 true。
     allowed: false
-    # 单独授权引用；留空表示未取得，VT-09 一律禁用。
-    authorization_reference: ""
-    # 验证须全程人工执行、证明即止、异常即停；不得改为 false。
-    manual_only: true
+    authorization_reference: ""   # 留空表示未取得，DoS 一律禁用
+    manual_only: true             # 不得改为 false
 
-# 证据索引（规范见 evidence/README.md）配套信息。
+# 共用底座配套（对应 skills/common/）。
+common:
+  config_baseline_standard: "请填写基线标准名称"
+  config_baseline_version: "请填写版本号"
+  # 复测授权引用；留空表示尚未取得，不得执行任何复测（common/remediation.md）。
+  retest_authorization_reference: ""
+  risk_acceptance_recorded: false
+
+# 证据索引（规范见 evidence/README.md；定级见 templates/severity-rating.md）。
 evidence:
-  # 索引格式：manifest.csv 或 index.md。
   index_format: "manifest.csv"
-  # 证据命名前缀模板，与 evidence/README.md 的命名约定一致。
-  naming_prefix: "YYYYMMDD_<阶段编号>_<资产标识>_<序号>"
+  naming_prefix: "YYYYMMDD_<任务编号>_<资产标识>_<序号>"
