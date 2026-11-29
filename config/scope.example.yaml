@@ -78,6 +78,29 @@ remediation_tracking:
   # 是否已建立「已接受风险」登记（接受人和依据）；每项接受风险单独记录。
   risk_acceptance_recorded: false
 
+# 渗透测试能力域（10-16）配套信息；仅授权范围内使用，敏感值不得写入本文件。
+pentest:
+  # 是否启用渗透测试能力域。
+  enabled: false
+  # 授权强度分级：L0 被动侦察 / L1 主动探测 / L2 受控验证；
+  # L2 须单独书面授权并在隔离环境由人工执行。
+  authorization_level: "L0"
+  # 目标类型与清单；逐项登记，边界校验以授权文件为准。
+  targets:
+    domains: []        # 域名及明确列入授权的子域
+    networks: []       # IP / CIDR 段，逐地址校验边界
+    web_urls: []       # WEB 系统链接及允许的路径边界
+    api_endpoints: []  # API 端点及版本
+    mobile_apps: []    # APP 包名 / Bundle ID 及版本
+  # 速率与并发限制；未注明时按组织批准默认值执行。
+  rate_limit: "按组织批准默认值"
+  # 组织批准工具清单的引用（工具名称与版本另行登记）。
+  approved_tools_reference: ""
+  # 是否已提供专门测试账户；不使用真实用户数据。
+  test_accounts_provided: false
+  # L2 受控验证的单独授权引用；留空表示未取得，禁止任何验证类用例。
+  l2_validation_authorization: ""
+
 # 证据索引（规范见 evidence/README.md）配套信息。
 evidence:
   # 索引格式：manifest.csv 或 index.md。
