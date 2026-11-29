@@ -1,5 +1,8 @@
 # 仅供文档说明使用的示例。只能填写已明确授权的评估范围。
 # 以下地址为文档示例保留地址，不是实际评估目标。
+# 各配置段与 skills/ 下的技能文档对应；填写后的实际配置随授权文件一并归档，
+# 敏感值（凭据、令牌、密钥）不得写入本文件。
+
 engagement:
   # 项目名称；示例值可替换为实际项目名称。
   name: "授权评估示例项目"
@@ -21,5 +24,63 @@ scope:
 limits:
   # 示例运行模式；documentation-only 表示仅作文档展示，不用于实际执行。
   mode: "documentation-only"
-  # 是否允许侵入式验证；false 表示不允许。
+  # 是否允许侵入式验证；false 表示不允许。侵入式验证须单独书面授权并在隔离环境执行。
   intrusive_validation: false
+
+# 可选阶段开关；true 表示本次评估启用该技能，未列出的默认关闭。
+optional_stages:
+  threat_modeling: false        # skills/05-threat-modeling
+  config_baseline: false        # skills/06-config-baseline
+  dependency_review: false      # skills/07-dependency-review
+  report_quality_check: false   # skills/08-report-quality
+  remediation_tracking: false   # skills/09-remediation-tracking
+
+# 威胁建模（05）配套信息；输入仅限所有者提供或授权允许的被动信息源。
+threat_modeling:
+  # 架构、数据流与信任边界信息的提供方。
+  architecture_info_source: "由资产所有者提供"
+  # 威胁清单核实人（资产所有者代表）；核实后才作为后续阶段输入。
+  reviewer: ""
+  # 信息缺失时记录为待确认项；必须为 true，不自行推断补全模型。
+  mark_missing_as_unconfirmed: true
+
+# 配置基线核查（06）配套信息。
+config_baseline:
+  # 组织批准的基线标准名称与版本，用于追溯。
+  baseline_standard: "请填写基线标准名称"
+  baseline_version: "请填写版本号"
+  # 配置信息来源：owner_export（所有者导出）或 snapshot（快照）。
+  config_source: "owner_export"
+  # 是否允许凭据登录读取配置；默认 false，除非授权明确允许且由人工执行。
+  allow_authenticated_read: false
+
+# 依赖与供应链审查（07）配套信息；全程离线，不在目标环境安装或运行组件。
+dependency_review:
+  # 依赖清单或 SBOM 的来源与生成信息，用于追溯。
+  sbom_source: "由资产所有者提供"
+  sbom_tool: "请填写生成工具及版本"
+  sbom_generated_at: "YYYY-MM-DDTHH:MM:SSZ"
+  # 组织批准的公开漏洞信息源；仅做公告匹配，不获取或运行利用代码。
+  vulnerability_sources:
+    - "组织批准的公开漏洞公告库"
+
+# 报告质量校验（08）配套信息。
+report_quality_check:
+  # 校验记录归档位置；随报告一并按保留策略处置。
+  record_location: "随评估报告归档"
+
+# 整改跟踪与复盘（09）配套信息。
+remediation_tracking:
+  # 整改跟踪登记位置。
+  tracking_location: "由评估负责人指定并登记于证据索引"
+  # 复测授权引用；留空表示尚未取得复测授权，不得执行任何复测活动。
+  retest_authorization_reference: ""
+  # 是否已建立「已接受风险」登记（接受人和依据）；每项接受风险单独记录。
+  risk_acceptance_recorded: false
+
+# 证据索引（规范见 evidence/README.md）配套信息。
+evidence:
+  # 索引格式：manifest.csv 或 index.md。
+  index_format: "manifest.csv"
+  # 证据命名前缀模板，与 evidence/README.md 的命名约定一致。
+  naming_prefix: "YYYYMMDD_<阶段编号>_<资产标识>_<序号>"

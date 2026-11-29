@@ -8,6 +8,9 @@ description: 安全评估扩展技能：报告质量校验（可选，在报告�
 在报告交付前对其进行质量校验。校验只核对形式、一致性和脱敏情况，不修改报告的
 实质性结论；对发现的疑点提出修正建议，由报告编写人确认后调整。
 
+本次评估是否启用本技能及校验记录归档位置，参见 `config/scope.example.yaml` 的
+`optional_stages` 与 `report_quality_check` 小节。
+
 ## 校验范围
 
 - **结构**：报告包含 `templates/assessment-report.md` 的必需章节，必填项完整。
