@@ -72,7 +72,7 @@ analysis:
 # 漏洞测试技术选择（对应 skills/tasks/vulnerability-testing.md 与 skills/techniques/）。
 technique_selection:
   # 本次启用的技术 ID（见 techniques/README.md）；未列入的不启用。
-  enabled_techniques: []   # 例如 ["frontend-directory", "access-auth"]
+  enabled_techniques: []   # 例如 ["frontend-directory", "xss", "access-auth"]（取值见 techniques/README.md）
   # 选择依据：逐类写明触发信号 / 不启用原因，随启用清单一并归档。
   selection_basis: ""
   # DoS 类（techniques/dos.md）默认禁用；启用须同时满足三项前置条件。

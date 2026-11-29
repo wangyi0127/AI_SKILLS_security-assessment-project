@@ -22,7 +22,7 @@ skills/
 ├── routing-matrix.md 组合路由：任务 × 目标 的加载文档、强度上限与产出重点
 ├── tasks/            任务流程（3）：漏洞扫描 / 漏洞测试 / 渗透测试
 ├── targets/          目标适配（4）：域名IP / WEB / API / APP
-├── techniques/       漏洞技术库（9）：按漏洞类型按需组合
+├── techniques/       漏洞技术库（12）：20 类漏洞技术，按需组合
 └── common/           共用底座（7）：所有任务必经 + 可选分析
 ```
 
@@ -31,7 +31,7 @@ skills/
 | `routing-matrix.md` | 1 | 任务 × 目标组合的加载文档、强度上限与产出重点 |
 | `tasks/` | 3 | 对应你给的任务类型，决定流程深度与产出 |
 | `targets/` | 4 | 对应你给的目标类型，规定该类目标的用例域与边界 |
-| `techniques/` | 9 | 漏洞类型能力库，`techniques/README.md` 为索引 |
+| `techniques/` | 12 | 漏洞类型能力库（20 类），`techniques/README.md` 为索引 |
 | `common/` | 7 | 授权、侦察、定级、验证边界、报告、整改（6 必经 + 1 可选） |
 
 ## 3. 标准流程走一遍

@@ -8,7 +8,7 @@ description: 漏洞技术：前端风险审计与目录资源扫描。核查客�
 ## 前端风险审计（L0 / L1）
 
 - [ ] **[L0]** 客户端敏感信息硬编码（密钥、令牌、内部地址）检查。
-- [ ] **[L0]** XSS 候选面登记：DOM 操作、innerHTML、模板拼接、富文本渲染。
+- [ ] **[L0]** XSS 候选面登记（DOM 操作、innerHTML、富文本渲染）；完整核查见 `techniques/xss.md`。
 - [ ] **[L0]** 前端依赖组件版本与已知风险，含 Source Map 是否暴露。
 - [ ] **[L1]** CORS / 跨域配置、点击劫持（X-Frame-Options / CSP frame-ancestors）、开放重定向。
 - **边界**：不落地可执行的 XSS 武器化载荷；验证类转 L2。
