@@ -27,6 +27,6 @@ description: 漏洞技术：DoS 相关漏洞（默认禁用）。仅当授权文
 
 ## 产出
 
-类型、脆弱点、验证方式、影响范围、初判严重性、证据编号、核实状态。
+标准字段（见 `techniques/README.md`）：技术类型、目标资产标识、观察项（脱敏）、判定要点、初判严重性、证据编号、核实状态、授权强度；另记录脆弱点、验证方式、影响范围。
 
 配置见 `config/scope.example.yaml` 的 `technique_selection.dos_testing` 小节。

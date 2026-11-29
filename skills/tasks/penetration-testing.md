@@ -33,7 +33,7 @@ description: 任务流程：渗透测试。适用于用户明确任务类型为"
 - 不落地执行命令、利用代码或武器化载荷；所有发现标「待核实」，经所有者确认进报告。
 - 意外影响即停并通知联系人。
 
-配置见 `config/scope.example.yaml` 的 `pentest` 与 `task_profile.penetration_testing` 小节。
+配置见 `config/scope.example.yaml` 的 `task_profile.penetration_testing` 小节。
 
 ## 检查清单
 

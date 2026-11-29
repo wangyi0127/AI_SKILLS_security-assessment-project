@@ -19,6 +19,7 @@
 ```
 skills/
 ├── SKILL.md          总入口：任务类型 × 目标类型 二维路由
+├── routing-matrix.md 组合路由：任务 × 目标 的加载文档、强度上限与产出重点
 ├── tasks/            任务流程（3）：漏洞扫描 / 漏洞测试 / 渗透测试
 ├── targets/          目标适配（4）：域名IP / WEB / API / APP
 ├── techniques/       漏洞技术库（9）：按漏洞类型按需组合
@@ -27,6 +28,7 @@ skills/
 
 | 层 | 文件数 | 作用 |
 |---|---|---|
+| `routing-matrix.md` | 1 | 任务 × 目标组合的加载文档、强度上限与产出重点 |
 | `tasks/` | 3 | 对应你给的任务类型，决定流程深度与产出 |
 | `targets/` | 4 | 对应你给的目标类型，规定该类目标的用例域与边界 |
 | `techniques/` | 9 | 漏洞类型能力库，`techniques/README.md` 为索引 |
@@ -52,6 +54,8 @@ skills/
 
 按目标类型加载适配文档，逐项做范围校验（相邻资产不纳入、第三方托管确认许可、
 APP 后端接口须在 API 授权内）。
+任务与目标的组合落点查 `skills/routing-matrix.md`：它明确每个组合加载哪些文档、
+强度上限（扫描 ≤ L1 / 测试 L1 / 渗透 L0–L2）与产出重点。
 
 ### 第 3 步：走共用底座（common/）
 
@@ -103,7 +107,8 @@ APP 后端接口须在 API 授权内）。
 | `templates/severity-rating.md` | 严重性定级标准 | 任何定级场景 |
 | `config/scope.example.yaml` | 二维配置模板 | 第 0 步复制填写 |
 | `evidence/README.md` | 证据命名与元数据规范 | 收集证据时 |
-| `skills/techniques/README.md` | 漏洞类型索引与选择规则 | 生成启用清单时 |
+| `skills/techniques/README.md` | 漏洞类型索引、任务启用规则与覆盖对照 | 生成启用清单时 |
+| `skills/routing-matrix.md` | 任务 × 目标组合路由与强度上限 | 确定组合后 |
 
 ## 6. 常见问题
 

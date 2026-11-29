@@ -27,6 +27,8 @@ description: 经书面授权的安全评估与安全测试总入口。按用户�
 | WEB API | `targets/api.md` |
 | 移动 APP | `targets/mobile.md`（后端接口转 API） |
 
+**组合落点**：任务类型与目标类型交叉后的加载文档、强度上限与产出重点，见 `routing-matrix.md`。
+
 ### 第三步：按需调用能力
 
 - **共用底座**（`common/`，所有任务必经）：授权范围、资产与攻击面侦察、证据与定级、
