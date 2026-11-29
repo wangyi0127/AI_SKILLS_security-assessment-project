@@ -44,6 +44,18 @@ task_profile:
     authorization_level: "L0"
     # L2 受控验证的单独授权引用；留空表示未取得，禁止任何验证类用例。
     l2_validation_authorization: ""
+  # 白盒代码审计 → tasks/code-audit.md
+  code_audit:
+    enabled: false
+    # 代码审计仅 L0：只读授权提供的源码与 SAST 报告，不执行目标代码。
+    level: "L0"
+    source_reference: ""          # 源码仓库 / 版本 / 提交号登记
+    sast_report_reference: ""
+  # 安全基线核查 → tasks/baseline-review.md
+  baseline_review:
+    enabled: false
+    # 只读核查；不变更任何配置或资源。
+    level: "L1"
 
 # 目标类型（按用户输入加载）；对应 skills/targets/。
 targets:
@@ -57,6 +69,12 @@ targets:
   api_endpoints: []    # 端点及版本边界
   # 移动 APP → targets/mobile.md
   mobile_apps: []      # 包名 / Bundle ID 及版本
+  # AI 应用 / 大模型服务 → targets/ai-app.md
+  ai_apps: []          # 会话接口 / Agent 应用 / 模型网关标识及版本
+  # 微信小程序 → targets/mini-program.md
+  mini_programs: []    # AppID 及云环境 ID
+  # 云租户 / IAM → targets/cloud.md
+  cloud_accounts: []   # 云账号 / 租户标识；仅使用所有者提供的只读凭据
   # 通用执行约束。
   rate_limit: "按组织批准默认值"
   approved_tools_reference: ""

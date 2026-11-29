@@ -23,7 +23,7 @@ description: 共用底座收尾：整改跟踪与项目复盘。报告交付后�
 - 记录流程偏差、误报情况、阶段耗时与检查清单改进建议，沉淀到对应文档或组织流程。
 - 复盘内容不含目标敏感信息。
 
-配置登记见 `config/scope.example.yaml` 的 `remediation_tracking` 小节。
+配置登记见 `config/scope.example.yaml` 的 `common` 小节（复测授权引用与风险接受登记）。
 
 ## 检查清单
 

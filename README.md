@@ -17,9 +17,9 @@
 `skills/` 按「任务类型 × 目标类型」二维路由组织，分四层：
 
 - `skills/SKILL.md` — 总入口，先选任务类型再选目标类型。
-- `skills/tasks/` — 任务流程：漏洞扫描 / 漏洞测试 / 渗透测试。
-- `skills/targets/` — 目标适配：域名 IP / WEB / API / 移动 APP。
-- `skills/techniques/` — 漏洞技术库（按漏洞类型按需组合，DoS 默认禁用）。
+- `skills/tasks/` — 任务流程：漏洞扫描 / 漏洞测试 / 渗透测试 / 代码审计 / 基线核查。
+- `skills/targets/` — 目标适配：域名 IP / WEB / API / 移动 APP / AI 应用 / 小程序 / 云租户。
+- `skills/techniques/` — 漏洞技术库（28 类按漏洞类型按需组合，DoS 与模型资源滥用默认禁用）。
 - `skills/common/` — 共用底座：授权、资产侦察、证据定级、验证边界、报告、整改。
 - `templates/` — 授权范围、评估报告与严重性定级标准模板。
 - `config/` — 二维配置示例，使用仅供文档示例的地址。
