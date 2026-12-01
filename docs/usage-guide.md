@@ -83,12 +83,46 @@ APP 后端接口须在 API 授权内）。
 
 ## 4. 与 AI 智能体协作
 
-### 让智能体按技能工作
+### 触发词与调用方式
+
+任务类触发词（与项目 `README.md` 一致）：
+
+| 说法 | 路由到 |
+|---|---|
+| 漏洞扫描 / 漏扫 / 扫一遍 | tasks/vulnerability-scanning.md |
+| 漏洞测试 / 按类型测一下 | tasks/vulnerability-testing.md |
+| 渗透测试 / 渗透 / 全链路测试 | tasks/penetration-testing.md |
+| 代码审计 / 白盒审计 / 源码审查 | tasks/code-audit.md |
+| 基线核查 / 安全基线 / 配置核查 | tasks/baseline-review.md |
+
+目标类触发词：
+
+| 说法 | 路由到 |
+|---|---|
+| 域名 / IP / 网段 / 子域 | targets/domain-ip.md |
+| 网站 / WEB / 门户 / 系统 | targets/web.md |
+| API / 接口 / OpenAPI | targets/api.md |
+| APP / 安卓 / iOS / 客户端 | targets/mobile.md |
+| AI 应用 / 大模型 / 智能体 / RAG | targets/ai-app.md |
+| 小程序 / AppID | targets/mini-program.md |
+| 云租户 / 云账号 / IAM | targets/cloud.md |
+
+组合句式（推荐直接这样说）：
 
 - 「按 security-assessment 技能，对以下域名做一次漏洞扫描。」
 - 「用漏洞测试流程，对这个 WEB API 按目标信号选测漏洞类型。」
 - 「按渗透测试流程，对这组目标做六阶段测试，最后出攻击链报告。」
-- 智能体通过各技能 description 与触发词路由；不确定时直接指明任务类型与目标类型。
+- 「对这份授权源码做代码审计，只出文件:行级候选清单。」
+- 「对小程序包体做静态核查，后端接口按 API 授权范围处理。」
+
+守门规则（路由器必须执行）：
+
+- 触发了任务或目标，但未取得 / 未提及书面授权 → 先停下，要求提供授权文件编号
+  （对应 `templates/authorization-scope.md`），不得继续。
+- 任务与目标只给出其一 → 只确认缺失的另一个维度，不启动。
+- 出现 DoS / 模型资源滥用 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则。
+
+智能体通过各技能 description 与触发词路由；不确定时直接指明任务类型与目标类型。
 
 ### 协作红线
 
