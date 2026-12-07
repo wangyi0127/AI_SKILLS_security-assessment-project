@@ -12,30 +12,28 @@
 - **内部测试环境豁免**：内部系统、内网测试环境、本地开发或测试环境（不含真实生产数据 /
   真实用户数据、不外溢到生产或外部系统）免书面授权与登记，可用 L0/L1/L2 最大强度；
   证明即止、证据脱敏、不落地武器化载荷等操作底线仍适用。详见
-  `skills/security-assessment/common/authorization.md`。
+  `security-assessment/skills/security-assessment/common/authorization.md`。
 - 如果活动涉及范围外资产、造成意外影响，或无法确认授权状态，请立即停止。
 - 妥善保护收集到的数据，并按照约定的保留策略进行清理。
 
-## 目录结构（WorkBuddy 专家包结构）
+## 目录结构（WorkBuddy 技能包结构）
 
-本项目同时是 WorkBuddy 专家包：`.codebuddy-plugin/plugin.json` 为插件清单，`agents/` 为专家角色定义，
-`skills/security-assessment/` 为技能本体（WorkBuddy 技能格式，SKILL.md 为入口）。
+`security-assessment/` 是可直接上传 WorkBuddy 开放平台的**技能包（插件）**，符合 Agent Plugins 1.0.0 标准：
 
-- `.codebuddy-plugin/plugin.json` — 专家包清单：展示信息、行业分类、推荐提示词。
-- `agents/security-assessment.md` — 专家角色定义（核心能力、工作流程、输出规范、红线）。
-- `avatars/security-assessment-expert.png` — 专家头像（512×512）。
-- `skills/security-assessment/SKILL.md` — 技能总入口，先选任务类型再选目标类型。
-- `skills/security-assessment/tasks/` — 任务流程：漏洞扫描 / 漏洞测试 / 渗透测试 / 代码审计 / 基线核查。
-- `skills/security-assessment/targets/` — 目标适配：域名 IP / WEB / API / 移动 APP / AI 应用 / 小程序 / 云租户。
-- `skills/security-assessment/techniques/` — 漏洞技术库（28 类按漏洞类型按需组合，DoS 与模型资源滥用默认禁用）。
-- `skills/security-assessment/common/` — 共用底座：授权、资产侦察、证据定级、验证边界、报告、整改。
-- `skills/security-assessment/templates/` — 授权范围、评估报告与严重性定级标准模板。
-- `skills/security-assessment/config/` — 二维配置示例，使用仅供文档示例的地址。
-- `docs/` — 使用手册（见 `docs/usage-guide.md`）。
+- `security-assessment/.codebuddy-plugin/plugin.json` — 插件清单：展示信息、名称与版本。
+- `security-assessment/ai.workbuddy/assets/icon.png` — 插件图标。
+- `security-assessment/skills/security-assessment/SKILL.md` — 技能总入口，先选任务类型再选目标类型。
+- `security-assessment/skills/security-assessment/tasks/` — 任务流程：漏洞扫描 / 漏洞测试 / 渗透测试 / 代码审计 / 基线核查。
+- `security-assessment/skills/security-assessment/targets/` — 目标适配：域名 IP / WEB / API / 移动 APP / AI 应用 / 小程序 / 云租户。
+- `security-assessment/skills/security-assessment/techniques/` — 漏洞技术库（28 类按漏洞类型按需组合，DoS 与模型资源滥用默认禁用）。
+- `security-assessment/skills/security-assessment/common/` — 共用底座：授权、资产侦察、证据定级、验证边界、报告、整改。
+- `security-assessment/skills/security-assessment/templates/` — 授权范围、评估报告与严重性定级标准模板。
+- `security-assessment/skills/security-assessment/config/` — 二维配置示例，使用仅供文档示例的地址。
+- `docs/` — 使用手册（见 `docs/usage-guide.md`），仓库级文档，不进入技能包。
 
 ## 触发词与调用方式
 
-下表路径相对于 `skills/security-assessment/` 目录。
+下表路径相对于 `security-assessment/skills/security-assessment/` 目录。
 
 ### 任务类触发词
 
@@ -70,7 +68,7 @@
 ### 守门规则（路由器必须执行）
 
 - 触发了任务或目标，但未取得 / 未提及书面授权 → 先停下，要求提供授权文件编号
-  （对应 `skills/security-assessment/templates/authorization-scope.md`），不得继续。
+  （对应 `security-assessment/skills/security-assessment/templates/authorization-scope.md`），不得继续。
 - 任务与目标只给出其一 → 只确认缺失的另一个维度，不启动。
 - 出现 DoS / 模型资源滥用 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则。
 
@@ -78,8 +76,8 @@
 
 完整的二维路由用法、阶段流程、与 AI 智能体的协作方式和新人上手路径，请参阅 `docs/usage-guide.md`。
 
-1. 填写 `skills/security-assessment/templates/authorization-scope.md` 并取得授权。
-2. 在 `skills/security-assessment/config/scope.example.yaml` 副本中选择任务类型与目标类型。
+1. 填写 `security-assessment/skills/security-assessment/templates/authorization-scope.md` 并取得授权。
+2. 在 `security-assessment/skills/security-assessment/config/scope.example.yaml` 副本中选择任务类型与目标类型。
 3. 按 `tasks/` 对应流程执行，加载 `targets/` 目标适配与 `techniques/` 漏洞技术库。
 4. 全程走 `common/` 底座：授权 → 资产侦察 → 证据定级 → 验证边界 → 报告 → 整改。
 5. 记录观察结果和证据，敏感数据控制在最小范围，并按授权要求安全处置。

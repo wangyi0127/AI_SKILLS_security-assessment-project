@@ -18,6 +18,7 @@
 ## 2. 结构总览：二维路由 + 四层能力
 
 技能库按你的实际输入方式组织——**先给任务类型，再给目标类型**，入口自动路由。
+技能本体位于仓库的 `security-assessment/skills/security-assessment/`（技能包内路径）。
 
 ```
 skills/security-assessment/
@@ -41,8 +42,8 @@ skills/security-assessment/
 
 **L0 / L1 / L2 是授权强度分级，规定"这次评估允许做到哪一步"，不是漏洞的严重程度分级。**
 漏洞严重程度另走 `common/evidence-rating.md` 的「严重 / 高 / 中 / 低」初判与 CVSS，两套体系不要混用。
-级别定义见 `skills/security-assessment/common/authorization.md`，当前级别以授权文件与
-`skills/security-assessment/config/scope.example.yaml` 为准。
+级别定义见 `security-assessment/skills/security-assessment/common/authorization.md`，当前级别以授权文件与
+`security-assessment/skills/security-assessment/config/scope.example.yaml` 为准。
 
 | 级别 | 名称 | 允许的动作 | 授权前提 |
 |---|---|---|---|
@@ -98,9 +99,9 @@ DoS 与模型资源滥用在所有任务中**默认禁用**，不因任务或目
 
 ### 第 0 步：准备
 
-1. 复制 `skills/security-assessment/config/scope.example.yaml`，填写项目信息、授权引用、目标清单，并在 `task_profile`
+1. 复制 `security-assessment/skills/security-assessment/config/scope.example.yaml`，填写项目信息、授权引用、目标清单，并在 `task_profile`
    中打开本次任务类型。
-2. 用 `skills/security-assessment/templates/authorization-scope.md` 与系统所有者填写授权范围并取得签署。
+2. 用 `security-assessment/skills/security-assessment/templates/authorization-scope.md` 与系统所有者填写授权范围并取得签署。
 
 ### 第 1 步：选任务类型（tasks/）
 
@@ -116,7 +117,7 @@ DoS 与模型资源滥用在所有任务中**默认禁用**，不因任务或目
 
 按目标类型加载适配文档，逐项做范围校验（相邻资产不纳入、第三方托管确认许可、
 APP 后端接口须在 API 授权内）。
-任务与目标的组合落点查 `skills/security-assessment/routing-matrix.md`：它明确每个组合加载哪些文档、
+任务与目标的组合落点查 `security-assessment/skills/security-assessment/routing-matrix.md`：它明确每个组合加载哪些文档、
 强度上限（扫描 ≤ L1 / 测试 L1 / 渗透 L0–L2 / 代码审计 L0 / 基线核查 L0–L1）与产出重点；
 新增目标（AI 应用、小程序、云租户）的组合见该文件「扩展组合总表」。
 
@@ -178,7 +179,7 @@ APP 后端接口须在 API 授权内）。
 守门规则（路由器必须执行）：
 
 - 触发了任务或目标，但未取得 / 未提及书面授权 → 先停下，要求提供授权文件编号
-  （对应 `skills/security-assessment/templates/authorization-scope.md`），不得继续。
+  （对应 `security-assessment/skills/security-assessment/templates/authorization-scope.md`），不得继续。
 - 任务与目标只给出其一 → 只确认缺失的另一个维度，不启动。
 - 出现 DoS / 模型资源滥用 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则。
 
@@ -192,7 +193,7 @@ APP 后端接口须在 API 授权内）。
 
 ### 新人上手路径（开发转安全储备）
 
-1. 通读本手册与 `skills/security-assessment/SKILL.md`，理解二维路由与三条底线。
+1. 通读本手册与 `security-assessment/skills/security-assessment/SKILL.md`，理解二维路由与三条底线。
 2. 从 `common/` 底座的清单执行者做起：授权核对、资产登记、证据编号。
 3. 在复核下参与 `tasks/vulnerability-scanning.md` 的结果初筛与报告质量校验。
 4. 逐步过渡到独立执行任务流程；每阶段结束对照 `common/remediation.md` 复盘要点小结。
@@ -201,18 +202,18 @@ APP 后端接口须在 API 授权内）。
 
 | 文件 | 用途 | 使用时机 |
 |---|---|---|
-| `skills/security-assessment/templates/authorization-scope.md` | 授权与范围登记 | 启动前填写签署 |
-| `skills/security-assessment/templates/assessment-report.md` | 评估报告结构 | 报告阶段 |
-| `skills/security-assessment/templates/severity-rating.md` | 严重性定级标准 | 任何定级场景 |
-| `skills/security-assessment/config/scope.example.yaml` | 二维配置模板 | 第 0 步复制填写 |
-| `skills/security-assessment/evidence/README.md` | 证据命名与元数据规范 | 收集证据时 |
-| `skills/security-assessment/techniques/README.md` | 漏洞类型索引、任务启用规则与覆盖对照 | 生成启用清单时 |
-| `skills/security-assessment/routing-matrix.md` | 任务 × 目标组合路由与强度上限 | 确定组合后 |
+| `security-assessment/skills/security-assessment/templates/authorization-scope.md` | 授权与范围登记 | 启动前填写签署 |
+| `security-assessment/skills/security-assessment/templates/assessment-report.md` | 评估报告结构 | 报告阶段 |
+| `security-assessment/skills/security-assessment/templates/severity-rating.md` | 严重性定级标准 | 任何定级场景 |
+| `security-assessment/skills/security-assessment/config/scope.example.yaml` | 二维配置模板 | 第 0 步复制填写 |
+| `security-assessment/skills/security-assessment/evidence/README.md` | 证据命名与元数据规范 | 收集证据时 |
+| `security-assessment/skills/security-assessment/techniques/README.md` | 漏洞类型索引、任务启用规则与覆盖对照 | 生成启用清单时 |
+| `security-assessment/skills/security-assessment/routing-matrix.md` | 任务 × 目标组合路由与强度上限 | 确定组合后 |
 
 ## 7. 常见问题
 
 **Q：对方口头说可以测了，能开始吗？**
-不能。必须有书面授权并在 `skills/security-assessment/templates/authorization-scope.md` 登记签署，否则停止。
+不能。必须有书面授权并在 `security-assessment/skills/security-assessment/templates/authorization-scope.md` 登记签署，否则停止。
 例外：内部系统 / 内网测试环境 / 本地开发或测试环境命中豁免时免书面授权，但须确认不含真实数据。
 
 **Q：本地开发环境 / 内网测试环境可以直接做最大强度测试吗？**
