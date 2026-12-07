@@ -18,32 +18,38 @@
 ## 2. 结构总览：二维路由 + 四层能力
 
 技能库按你的实际输入方式组织——**先给任务类型，再给目标类型**，入口自动路由。
-技能本体位于仓库的 `security-assessment/skills/security-assessment/`（技能包内路径）。
+技能本体位于仓库的 `security-assessment/`（技能包内路径）。
 
 ```
-skills/security-assessment/
-├── SKILL.md          总入口：任务类型 × 目标类型 二维路由
-├── routing-matrix.md 组合路由：任务 × 目标 的加载文档、强度上限与产出重点
-├── tasks/            任务流程（5）：漏洞扫描 / 漏洞测试 / 渗透测试 / 代码审计 / 基线核查
-├── targets/          目标适配（7）：域名IP / WEB / API / APP / AI应用 / 小程序 / 云租户
-├── techniques/       漏洞技术库（14）：28 类漏洞技术，按需组合
-└── common/           共用底座（7）：所有任务必经 + 可选分析
+security-assessment/
+├── SKILL.md          技能定义、市场元数据与二维路由入口
+├── references/
+│   ├── routing-matrix.md  组合路由与强度上限
+│   ├── tasks/             任务流程（5）
+│   ├── targets/           目标适配（7）
+│   ├── techniques/        漏洞技术库（14）
+│   ├── common/            共用底座（7）
+│   ├── config/            配置示例
+│   ├── evidence/          证据目录说明
+│   └── tools/             工具集成说明
+├── scripts/            管理辅助脚本说明
+└── templates/          授权、报告与定级模板
 ```
 
 | 层 | 文件数 | 作用 |
 |---|---|---|
-| `routing-matrix.md` | 1 | 任务 × 目标组合的加载文档、强度上限与产出重点 |
-| `tasks/` | 5 | 对应你给的任务类型，决定流程深度与产出 |
-| `targets/` | 7 | 对应你给的目标类型，规定该类目标的用例域与边界 |
-| `techniques/` | 14 | 漏洞类型能力库（28 类），`techniques/README.md` 为索引 |
-| `common/` | 7 | 授权、侦察、定级、验证边界、报告、整改（6 必经 + 1 可选） |
+| `references/routing-matrix.md` | 1 | 任务 × 目标组合的加载文档、强度上限与产出重点 |
+| `references/tasks/` | 5 | 对应你给的任务类型，决定流程深度与产出 |
+| `references/targets/` | 7 | 对应你给的目标类型，规定该类目标的用例域与边界 |
+| `references/techniques/` | 14 | 漏洞类型能力库（28 类），`references/techniques/README.md` 为索引 |
+| `references/common/` | 7 | 授权、侦察、定级、验证边界、报告、整改（6 必经 + 1 可选） |
 
 ## 3. 授权强度分级（L0 / L1 / L2）
 
 **L0 / L1 / L2 是授权强度分级，规定"这次评估允许做到哪一步"，不是漏洞的严重程度分级。**
-漏洞严重程度另走 `common/evidence-rating.md` 的「严重 / 高 / 中 / 低」初判与 CVSS，两套体系不要混用。
-级别定义见 `security-assessment/skills/security-assessment/common/authorization.md`，当前级别以授权文件与
-`security-assessment/skills/security-assessment/config/scope.example.yaml` 为准。
+漏洞严重程度另走 `references/common/evidence-rating.md` 的「严重 / 高 / 中 / 低」初判与 CVSS，两套体系不要混用。
+级别定义见 `security-assessment/references/common/authorization.md`，当前级别以授权文件与
+`security-assessment/references/config/scope.example.yaml` 为准。
 
 | 级别 | 名称 | 允许的动作 | 授权前提 |
 |---|---|---|---|
@@ -53,7 +59,7 @@ skills/security-assessment/
 
 ### L2 的五项闸门
 
-`common/validation-boundary.md` 规定，L2 须**同时**满足以下五项，缺一不可：
+`references/common/validation-boundary.md` 规定，L2 须**同时**满足以下五项，缺一不可：
 
 1. 单独书面授权（不能由基础授权自动升级）；
 2. 隔离环境（不在生产系统执行）；
@@ -99,29 +105,29 @@ DoS 与模型资源滥用在所有任务中**默认禁用**，不因任务或目
 
 ### 第 0 步：准备
 
-1. 复制 `security-assessment/skills/security-assessment/config/scope.example.yaml`，填写项目信息、授权引用、目标清单，并在 `task_profile`
+1. 复制 `security-assessment/references/config/scope.example.yaml`，填写项目信息、授权引用、目标清单，并在 `task_profile`
    中打开本次任务类型。
-2. 用 `security-assessment/skills/security-assessment/templates/authorization-scope.md` 与系统所有者填写授权范围并取得签署。
+2. 用 `security-assessment/templates/authorization-scope.md` 与系统所有者填写授权范围并取得签署。
 
-### 第 1 步：选任务类型（tasks/）
+### 第 1 步：选任务类型（references/tasks/）
 
 按你明确的任务类型进入对应流程：
 
 - **漏洞扫描**：广度优先、L0/L1、产出待核实候选清单；不做 L2 验证。
-- **漏洞测试**：按目标信号从 `techniques/` 选类型逐项核查，L1 为主。
+- **漏洞测试**：按目标信号从 `references/techniques/` 选类型逐项核查，L1 为主。
 - **渗透测试**：六阶段全链路（授权→侦察→威胁建模→漏洞分析→受控验证→报告）。
 - **代码审计**：仅 L0 静态，基于授权源码与 SAST 报告产出文件:行级候选缺陷清单。
 - **基线核查**：L0/L1 只读，对照基线标准产出偏差清单，不变更任何配置或资源。
 
-### 第 2 步：选目标类型（targets/）
+### 第 2 步：选目标类型（references/targets/）
 
 按目标类型加载适配文档，逐项做范围校验（相邻资产不纳入、第三方托管确认许可、
 APP 后端接口须在 API 授权内）。
-任务与目标的组合落点查 `security-assessment/skills/security-assessment/routing-matrix.md`：它明确每个组合加载哪些文档、
+任务与目标的组合落点查 `security-assessment/references/routing-matrix.md`：它明确每个组合加载哪些文档、
 强度上限（扫描 ≤ L1 / 测试 L1 / 渗透 L0–L2 / 代码审计 L0 / 基线核查 L0–L1）与产出重点；
 新增目标（AI 应用、小程序、云租户）的组合见该文件「扩展组合总表」。
 
-### 第 3 步：走共用底座（common/）
+### 第 3 步：走共用底座（references/common/）
 
 - `authorization.md`：确认范围与 L0/L1/L2 级别。
 - `asset-recon.md`：产出攻击面清单（下游只用「已确认」项）。
@@ -129,17 +135,17 @@ APP 后端接口须在 API 授权内）。
 - `validation-boundary.md`：L2 单独授权 + 隔离环境 + 证明即止。
 - `reporting.md`：报告编写 + 质量校验；`remediation.md`：整改跟踪。
 
-### 第 4 步：按需调用技术库（techniques/）
+### 第 4 步：按需调用技术库（references/techniques/）
 
-- 用 `techniques/README.md` 的信号 → 类型映射表，列出本次启用清单并写明依据。
+- 用 `references/techniques/README.md` 的信号 → 类型映射表，列出本次启用清单并写明依据。
 - 无信号不启用，L2 不足则降级为 L1 探测面梳理。
-- **DoS（`techniques/dos.md`）默认禁用**：授权明确允许 + 配置开关 + 授权引用三项齐备才可低强度验证。
+- **DoS（`references/techniques/dos.md`）默认禁用**：授权明确允许 + 配置开关 + 授权引用三项齐备才可低强度验证。
 - **AI/LLM 类**：仅用测试账户与无害标记，不向授权体系外的第三方模型发送目标敏感数据；
   模型资源滥用（`llm-data-privacy.md`）同默认禁用，比照 DoS 三项前置。
 
 ### 第 5 步：交付与跟进
 
-- 报告经 `common/reporting.md` 六项质量校验后交付。
+- 报告经 `references/common/reporting.md` 六项质量校验后交付。
 - 整改状态登记；复测前重新确认授权（新的评估活动）。
 
 ## 5. 与 AI 智能体协作
@@ -150,23 +156,23 @@ APP 后端接口须在 API 授权内）。
 
 | 说法 | 路由到 |
 |---|---|
-| 漏洞扫描 / 漏扫 / 扫一遍 | tasks/vulnerability-scanning.md |
-| 漏洞测试 / 按类型测一下 | tasks/vulnerability-testing.md |
-| 渗透测试 / 渗透 / 全链路测试 | tasks/penetration-testing.md |
-| 代码审计 / 白盒审计 / 源码审查 | tasks/code-audit.md |
-| 基线核查 / 安全基线 / 配置核查 | tasks/baseline-review.md |
+| 漏洞扫描 / 漏扫 / 扫一遍 | references/tasks/vulnerability-scanning.md |
+| 漏洞测试 / 按类型测一下 | references/tasks/vulnerability-testing.md |
+| 渗透测试 / 渗透 / 全链路测试 | references/tasks/penetration-testing.md |
+| 代码审计 / 白盒审计 / 源码审查 | references/tasks/code-audit.md |
+| 基线核查 / 安全基线 / 配置核查 | references/tasks/baseline-review.md |
 
 目标类触发词：
 
 | 说法 | 路由到 |
 |---|---|
-| 域名 / IP / 网段 / 子域 | targets/domain-ip.md |
-| 网站 / WEB / 门户 / 系统 | targets/web.md |
-| API / 接口 / OpenAPI | targets/api.md |
-| APP / 安卓 / iOS / 客户端 | targets/mobile.md |
-| AI 应用 / 大模型 / 智能体 / RAG | targets/ai-app.md |
-| 小程序 / AppID | targets/mini-program.md |
-| 云租户 / 云账号 / IAM | targets/cloud.md |
+| 域名 / IP / 网段 / 子域 | references/targets/domain-ip.md |
+| 网站 / WEB / 门户 / 系统 | references/targets/web.md |
+| API / 接口 / OpenAPI | references/targets/api.md |
+| APP / 安卓 / iOS / 客户端 | references/targets/mobile.md |
+| AI 应用 / 大模型 / 智能体 / RAG | references/targets/ai-app.md |
+| 小程序 / AppID | references/targets/mini-program.md |
+| 云租户 / 云账号 / IAM | references/targets/cloud.md |
 
 组合句式（推荐直接这样说）：
 
@@ -179,7 +185,7 @@ APP 后端接口须在 API 授权内）。
 守门规则（路由器必须执行）：
 
 - 触发了任务或目标，但未取得 / 未提及书面授权 → 先停下，要求提供授权文件编号
-  （对应 `security-assessment/skills/security-assessment/templates/authorization-scope.md`），不得继续。
+  （对应 `security-assessment/templates/authorization-scope.md`），不得继续。
 - 任务与目标只给出其一 → 只确认缺失的另一个维度，不启动。
 - 出现 DoS / 模型资源滥用 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则。
 
@@ -193,27 +199,27 @@ APP 后端接口须在 API 授权内）。
 
 ### 新人上手路径（开发转安全储备）
 
-1. 通读本手册与 `security-assessment/skills/security-assessment/SKILL.md`，理解二维路由与三条底线。
-2. 从 `common/` 底座的清单执行者做起：授权核对、资产登记、证据编号。
-3. 在复核下参与 `tasks/vulnerability-scanning.md` 的结果初筛与报告质量校验。
-4. 逐步过渡到独立执行任务流程；每阶段结束对照 `common/remediation.md` 复盘要点小结。
+1. 通读本手册与 `security-assessment/SKILL.md`，理解二维路由与三条底线。
+2. 从 `references/common/` 底座的清单执行者做起：授权核对、资产登记、证据编号。
+3. 在复核下参与 `references/tasks/vulnerability-scanning.md` 的结果初筛与报告质量校验。
+4. 逐步过渡到独立执行任务流程；每阶段结束对照 `references/common/remediation.md` 复盘要点小结。
 
 ## 6. 模板与配置速查
 
 | 文件 | 用途 | 使用时机 |
 |---|---|---|
-| `security-assessment/skills/security-assessment/templates/authorization-scope.md` | 授权与范围登记 | 启动前填写签署 |
-| `security-assessment/skills/security-assessment/templates/assessment-report.md` | 评估报告结构 | 报告阶段 |
-| `security-assessment/skills/security-assessment/templates/severity-rating.md` | 严重性定级标准 | 任何定级场景 |
-| `security-assessment/skills/security-assessment/config/scope.example.yaml` | 二维配置模板 | 第 0 步复制填写 |
-| `security-assessment/skills/security-assessment/evidence/README.md` | 证据命名与元数据规范 | 收集证据时 |
-| `security-assessment/skills/security-assessment/techniques/README.md` | 漏洞类型索引、任务启用规则与覆盖对照 | 生成启用清单时 |
-| `security-assessment/skills/security-assessment/routing-matrix.md` | 任务 × 目标组合路由与强度上限 | 确定组合后 |
+| `security-assessment/templates/authorization-scope.md` | 授权与范围登记 | 启动前填写签署 |
+| `security-assessment/templates/assessment-report.md` | 评估报告结构 | 报告阶段 |
+| `security-assessment/templates/severity-rating.md` | 严重性定级标准 | 任何定级场景 |
+| `security-assessment/references/config/scope.example.yaml` | 二维配置模板 | 第 0 步复制填写 |
+| `security-assessment/references/evidence/README.md` | 证据命名与元数据规范 | 收集证据时 |
+| `security-assessment/references/techniques/README.md` | 漏洞类型索引、任务启用规则与覆盖对照 | 生成启用清单时 |
+| `security-assessment/references/routing-matrix.md` | 任务 × 目标组合路由与强度上限 | 确定组合后 |
 
 ## 7. 常见问题
 
 **Q：对方口头说可以测了，能开始吗？**
-不能。必须有书面授权并在 `security-assessment/skills/security-assessment/templates/authorization-scope.md` 登记签署，否则停止。
+不能。必须有书面授权并在 `security-assessment/templates/authorization-scope.md` 登记签署，否则停止。
 例外：内部系统 / 内网测试环境 / 本地开发或测试环境命中豁免时免书面授权，但须确认不含真实数据。
 
 **Q：本地开发环境 / 内网测试环境可以直接做最大强度测试吗？**
@@ -232,11 +238,11 @@ APP 后端接口须在 API 授权内）。
 非高峰、人工执行，证明即止。
 
 **Q：目标类型涉及多个（如 WEB 系统 + 后端 API）怎么办？**
-按 `targets/` 分别加载对应适配文档；APP 后端接口转 API 适配，且须在 API 授权范围内。
+按 `references/targets/` 分别加载对应适配文档；APP 后端接口转 API 适配，且须在 API 授权范围内。
 
 **Q：能把目标对话记录发给外部大模型帮忙分析吗？**
 不能。目标敏感数据不得发送到授权体系外的第三方模型或服务；分析在授权环境内进行。
 
 **Q：技能文档可以改动吗？**
-可以，但不得弱化安全边界；修改后在 `common/remediation.md` 的复盘中记录，并保持
+可以，但不得弱化安全边界；修改后在 `references/common/remediation.md` 的复盘中记录，并保持
 检查清单、模板与配置示例三者一致。
