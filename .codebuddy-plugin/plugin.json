@@ -30,8 +30,8 @@
     "zh": "安全评估专家"
   },
   "displayDescription": {
-    "en": "Authorization-first assessment expert: routes 5 task types across 7 target types, enforces L0-L2 levels, and delivers evidence-based, compliance-ready reports.",
-    "zh": "授权优先的安评专家：五大任务、七类目标二维路由，L0-L2 分级执行，产出证据可核、合规的报告。"
+    "en": "Covers vulnerability scanning, vulnerability testing, penetration testing, code audit and baseline review across 7 target types, with L0-L2 authorization levels and traceable evidence.",
+    "zh": "五大任务（漏扫/漏测/渗透/审计/基线）×七类目标二维路由，L0-L2 分级执行，产出可溯源报告。"
   },
   "avatar": "avatars/security-assessment-expert.png",
   "categoryId": "11-SecurityCompliance",
