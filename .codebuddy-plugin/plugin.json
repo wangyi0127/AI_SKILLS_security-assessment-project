@@ -1,0 +1,62 @@
+{
+  "name": "security-assessment-expert",
+  "version": "1.0.0",
+  "description": "Authorized-first security assessment expert that routes tasks x targets, enforces L0-L2 authorization levels, and produces evidence-based reports across web, API, mobile, AI apps, mini-programs and cloud targets.",
+  "author": {
+    "name": "wangyi0127"
+  },
+  "homepage": "https://github.com/wangyi0127/AI_SKILLS_security-assessment-project",
+  "license": "MIT",
+  "keywords": [
+    "security-assessment",
+    "penetration-testing",
+    "vulnerability-scanning",
+    "code-audit",
+    "baseline-review",
+    "authorized-testing"
+  ],
+  "agents": ["./agents/security-assessment.md"],
+  "skills": ["./skills/security-assessment"],
+
+  "expertType": "agent",
+  "agentName": "security-assessment",
+
+  "displayName": {
+    "en": "InfoSec Assessment Expert",
+    "zh": "信息系统安全评估专家"
+  },
+  "profession": {
+    "en": "Security Assessment Expert",
+    "zh": "安全评估专家"
+  },
+  "displayDescription": {
+    "en": "Authorization-first assessment expert: routes 5 task types across 7 target types, enforces L0-L2 levels, and delivers evidence-based, compliance-ready reports.",
+    "zh": "授权优先的安评专家：五大任务、七类目标二维路由，L0-L2 分级执行，产出证据可核、合规的报告。"
+  },
+  "avatar": "avatars/security-assessment-expert.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "en": "Run an authorized penetration test against a web system in our internal test environment.",
+    "zh": "按渗透测试流程，对内网测试环境的一个 WEB 系统做全链路测试。"
+  },
+  "plugin": "security-assessment-expert",
+  "tags": [
+    { "en": "Security Assessment", "zh": "安全评估" },
+    { "en": "Penetration Testing", "zh": "渗透测试" },
+    { "en": "Authorized Testing", "zh": "授权合规测试" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Run an authorized penetration test against a web system in our internal test environment.",
+      "zh": "按渗透测试流程，对内网测试环境的一个 WEB 系统做全链路测试。"
+    },
+    {
+      "en": "Turn scan findings into an evidence-based assessment report.",
+      "zh": "把这次漏洞扫描的结果整理成含证据定级的评估报告。"
+    },
+    {
+      "en": "Plan scope, authorization level and checklist for a mini-program security test.",
+      "zh": "帮我把一次小程序安全测试的范围、强度与授权清单梳理出来。"
+    }
+  ]
+}

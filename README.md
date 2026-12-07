@@ -11,29 +11,31 @@
   任何需要利用漏洞进行的验证，都必须另行获得批准，并在隔离实验环境中由人工执行。
 - **内部测试环境豁免**：内部系统、内网测试环境、本地开发或测试环境（不含真实生产数据 /
   真实用户数据、不外溢到生产或外部系统）免书面授权与登记，可用 L0/L1/L2 最大强度；
-  证明即止、证据脱敏、不落地武器化载荷等操作底线仍适用。详见 `skills/common/authorization.md`。
+  证明即止、证据脱敏、不落地武器化载荷等操作底线仍适用。详见
+  `skills/security-assessment/common/authorization.md`。
 - 如果活动涉及范围外资产、造成意外影响，或无法确认授权状态，请立即停止。
 - 妥善保护收集到的数据，并按照约定的保留策略进行清理。
 
-## 目录结构
+## 目录结构（WorkBuddy 专家包结构）
 
-`skills/` 按「任务类型 × 目标类型」二维路由组织，分四层：
+本项目同时是 WorkBuddy 专家包：`.codebuddy-plugin/plugin.json` 为插件清单，`agents/` 为专家角色定义，
+`skills/security-assessment/` 为技能本体（WorkBuddy 技能格式，SKILL.md 为入口）。
 
-- `skills/SKILL.md` — 总入口，先选任务类型再选目标类型。
-- `skills/tasks/` — 任务流程：漏洞扫描 / 漏洞测试 / 渗透测试 / 代码审计 / 基线核查。
-- `skills/targets/` — 目标适配：域名 IP / WEB / API / 移动 APP / AI 应用 / 小程序 / 云租户。
-- `skills/techniques/` — 漏洞技术库（28 类按漏洞类型按需组合，DoS 与模型资源滥用默认禁用）。
-- `skills/common/` — 共用底座：授权、资产侦察、证据定级、验证边界、报告、整改。
-- `templates/` — 授权范围、评估报告与严重性定级标准模板。
-- `config/` — 二维配置示例，使用仅供文档示例的地址。
-- `docs/` — 使用手册与团队文档（见 `docs/usage-guide.md`）。
-- `tools/` — 组织批准工具的集成说明。
-- `scripts/` — 用于存放安全的管理辅助脚本；当前不包含扫描或漏洞利用自动化脚本。
-- `evidence/` — 用于存放评估证据；请勿提交敏感数据。
+- `.codebuddy-plugin/plugin.json` — 专家包清单：展示信息、行业分类、推荐提示词。
+- `agents/security-assessment.md` — 专家角色定义（核心能力、工作流程、输出规范、红线）。
+- `avatars/security-assessment-expert.png` — 专家头像（512×512）。
+- `skills/security-assessment/SKILL.md` — 技能总入口，先选任务类型再选目标类型。
+- `skills/security-assessment/tasks/` — 任务流程：漏洞扫描 / 漏洞测试 / 渗透测试 / 代码审计 / 基线核查。
+- `skills/security-assessment/targets/` — 目标适配：域名 IP / WEB / API / 移动 APP / AI 应用 / 小程序 / 云租户。
+- `skills/security-assessment/techniques/` — 漏洞技术库（28 类按漏洞类型按需组合，DoS 与模型资源滥用默认禁用）。
+- `skills/security-assessment/common/` — 共用底座：授权、资产侦察、证据定级、验证边界、报告、整改。
+- `skills/security-assessment/templates/` — 授权范围、评估报告与严重性定级标准模板。
+- `skills/security-assessment/config/` — 二维配置示例，使用仅供文档示例的地址。
+- `docs/` — 使用手册（见 `docs/usage-guide.md`）。
 
 ## 触发词与调用方式
 
-下表路径相对于 `skills/` 目录。
+下表路径相对于 `skills/security-assessment/` 目录。
 
 ### 任务类触发词
 
@@ -68,7 +70,7 @@
 ### 守门规则（路由器必须执行）
 
 - 触发了任务或目标，但未取得 / 未提及书面授权 → 先停下，要求提供授权文件编号
-  （对应 `templates/authorization-scope.md`），不得继续。
+  （对应 `skills/security-assessment/templates/authorization-scope.md`），不得继续。
 - 任务与目标只给出其一 → 只确认缺失的另一个维度，不启动。
 - 出现 DoS / 模型资源滥用 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则。
 
@@ -76,8 +78,8 @@
 
 完整的二维路由用法、阶段流程、与 AI 智能体的协作方式和新人上手路径，请参阅 `docs/usage-guide.md`。
 
-1. 填写 `templates/authorization-scope.md` 并取得授权。
-2. 在 `config/scope.example.yaml` 副本中选择任务类型与目标类型。
+1. 填写 `skills/security-assessment/templates/authorization-scope.md` 并取得授权。
+2. 在 `skills/security-assessment/config/scope.example.yaml` 副本中选择任务类型与目标类型。
 3. 按 `tasks/` 对应流程执行，加载 `targets/` 目标适配与 `techniques/` 漏洞技术库。
 4. 全程走 `common/` 底座：授权 → 资产侦察 → 证据定级 → 验证边界 → 报告 → 整改。
 5. 记录观察结果和证据，敏感数据控制在最小范围，并按授权要求安全处置。
