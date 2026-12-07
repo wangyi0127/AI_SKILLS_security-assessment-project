@@ -1,5 +1,7 @@
 # 信息系统安全评估 AI SKILLS
 
+<img src="assets/security-assessment-avatar.png" alt="信息系统安全评估技能头像" width="120" />
+
 本目录用于整理经授权的安全评估流程、辅助资料和交付成果。
 
 ## 安全与授权
