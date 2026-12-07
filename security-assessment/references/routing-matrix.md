@@ -14,9 +14,9 @@ description: 任务类型×目标类型组合路由矩阵。当用户给出"对�
 
 | 任务 ＼ 目标 | 域名 / IP / IP 段 | WEB 系统 | WEB API | 移动 APP |
 |---|---|---|---|---|
-| **漏洞扫描** | `references/targets/domain-ip.md` + `references/techniques/component-supply.md`、`info-exposure.md` / **L0–L1** / 攻击面清单、组件版本指纹、公开公告候选，全部「待核实」 | `references/targets/web.md` + `references/techniques/frontend-directory.md`、`info-exposure.md` / **L0–L1** / 前端暴露面、目录与配置文件可达性、安全响应头缺失 | `references/targets/api.md` + `references/techniques/injection.md`、`access-auth.md`（仅 L1 探测面） / **L0–L1** / 端点清单、令牌暴露面、参数校验面；不做实效验证 | `references/targets/mobile.md` + `references/techniques/client.md`、`component-supply.md` / **L0–L1** / 仅静态与配置面；**不做动态运行、不做后端接口扫描** |
-| **漏洞测试** | `references/targets/domain-ip.md` + `references/techniques/component-supply.md` / **L1** / 逐组件公告匹配、版本交叉核对，适用性待核实 | `references/targets/web.md` + `references/techniques/access-auth.md`、`logic.md`、`injection.md` / **L1**（L2 须单独授权） / 越权、业务逻辑、注入探测面逐类核查 | `references/targets/api.md` + `references/techniques/access-auth.md`、`injection.md`、`logic.md` / **L1**（L2 须单独授权） / BOLA/BFLA、令牌、批量赋值、资源滥用探测面 | `references/targets/mobile.md` + `references/techniques/client.md`；后端转 `references/targets/api.md` / **L1** / 本地存储、导出组件、证书校验配置；后端接口须在 API 授权内 |
-| **渗透测试** | `references/targets/domain-ip.md` + `references/techniques/` 按信号全选 / **L0–L2** / 攻击链视角，含受控验证与横向路径梳理（授权内） | `references/targets/web.md` + `references/techniques/` 按信号全选 / **L0–L2** / 完整用例链、L2 实效验证、攻击链还原报告 | `references/targets/api.md` + `references/techniques/` 按信号全选 / **L0–L2** / 越权链、令牌缺陷、业务逻辑链验证 | `references/targets/mobile.md` + `references/targets/api.md` / **L0–L2** / 客户端静态 + Deeplink / 证书校验 L2 验证，后端转 API |
+| **漏洞扫描** | `references/targets-domain-ip.md` + `references/techniques-component-supply.md`、`info-exposure.md` / **L0–L1** / 攻击面清单、组件版本指纹、公开公告候选，全部「待核实」 | `references/targets-web.md` + `references/techniques-frontend-directory.md`、`info-exposure.md` / **L0–L1** / 前端暴露面、目录与配置文件可达性、安全响应头缺失 | `references/targets-api.md` + `references/techniques-injection.md`、`access-auth.md`（仅 L1 探测面） / **L0–L1** / 端点清单、令牌暴露面、参数校验面；不做实效验证 | `references/targets-mobile.md` + `references/techniques-client.md`、`component-supply.md` / **L0–L1** / 仅静态与配置面；**不做动态运行、不做后端接口扫描** |
+| **漏洞测试** | `references/targets-domain-ip.md` + `references/techniques-component-supply.md` / **L1** / 逐组件公告匹配、版本交叉核对，适用性待核实 | `references/targets-web.md` + `references/techniques-access-auth.md`、`logic.md`、`injection.md` / **L1**（L2 须单独授权） / 越权、业务逻辑、注入探测面逐类核查 | `references/targets-api.md` + `references/techniques-access-auth.md`、`injection.md`、`logic.md` / **L1**（L2 须单独授权） / BOLA/BFLA、令牌、批量赋值、资源滥用探测面 | `references/targets-mobile.md` + `references/techniques-client.md`；后端转 `references/targets-api.md` / **L1** / 本地存储、导出组件、证书校验配置；后端接口须在 API 授权内 |
+| **渗透测试** | `references/targets-domain-ip.md` + `references/techniques-*.md` 按信号全选 / **L0–L2** / 攻击链视角，含受控验证与横向路径梳理（授权内） | `references/targets-web.md` + `references/techniques-*.md` 按信号全选 / **L0–L2** / 完整用例链、L2 实效验证、攻击链还原报告 | `references/targets-api.md` + `references/techniques-*.md` 按信号全选 / **L0–L2** / 越权链、令牌缺陷、业务逻辑链验证 | `references/targets-mobile.md` + `references/targets-api.md` / **L0–L2** / 客户端静态 + Deeplink / 证书校验 L2 验证，后端转 API |
 
 ## 一·补充、扩展组合总表（新增任务与新增目标）
 
@@ -26,19 +26,19 @@ description: 任务类型×目标类型组合路由矩阵。当用户给出"对�
 
 | 任务 ＼ 目标 | AI 应用 / 大模型服务 | 微信小程序 | 云租户 / IAM |
 |---|---|---|---|
-| **漏洞扫描** | `references/targets/ai-app.md` + `references/techniques/llm-data-privacy.md`、`info-exposure.md` / **L0–L1** / 会话端点清单、系统提示词暴露面、知识库权限面、网关配置面；不做注入实效验证 | `references/targets/mini-program.md` + `references/techniques/client.md`、`component-supply.md` / **L0–L1** / 仅包体静态与配置面；不做动态运行、不扫后端 | `references/targets/cloud.md` + `references/techniques/info-exposure.md`、`crypto.md` / **L0–L1** / 只读配置面：公开存储、密钥暴露、IAM 粗核；不变更资源 |
-| **漏洞测试** | `references/targets/ai-app.md` + `references/techniques/llm-injection.md`、`llm-agent-supply.md`、`llm-data-privacy.md` / **L1**（L2 须单独授权） / 提示词注入面、工具确认点、越权检索逐类核查 | `references/targets/mini-program.md` + `references/techniques/client.md`；后端转 `references/targets/api.md` / **L1** / 静态面、凭据处理、云函数权限配置；后端须在 API 授权内 | `references/targets/cloud.md` + `references/techniques/info-exposure.md` / **L1** / 基线逐项偏差核查、IAM 只读推演；不变更资源 |
-| **渗透测试** | `references/targets/ai-app.md` + `references/techniques/` 按信号全选 / **L0–L2** / 注入链、越权检索链、工具滥用链受控验证与攻击链还原 | `references/targets/mini-program.md` + `references/targets/api.md` / **L0–L2** / 客户端静态 + 云函数配置 + 后端链路（API 授权内） | `references/targets/cloud.md` + `references/techniques/info-exposure.md` / **L0–L1**（L2 须隔离环境） / 横向权限路径只读推演；资源变更类默认不启用 |
+| **漏洞扫描** | `references/targets-ai-app.md` + `references/techniques-llm-data-privacy.md`、`info-exposure.md` / **L0–L1** / 会话端点清单、系统提示词暴露面、知识库权限面、网关配置面；不做注入实效验证 | `references/targets-mini-program.md` + `references/techniques-client.md`、`component-supply.md` / **L0–L1** / 仅包体静态与配置面；不做动态运行、不扫后端 | `references/targets-cloud.md` + `references/techniques-info-exposure.md`、`crypto.md` / **L0–L1** / 只读配置面：公开存储、密钥暴露、IAM 粗核；不变更资源 |
+| **漏洞测试** | `references/targets-ai-app.md` + `references/techniques-llm-injection.md`、`llm-agent-supply.md`、`llm-data-privacy.md` / **L1**（L2 须单独授权） / 提示词注入面、工具确认点、越权检索逐类核查 | `references/targets-mini-program.md` + `references/techniques-client.md`；后端转 `references/targets-api.md` / **L1** / 静态面、凭据处理、云函数权限配置；后端须在 API 授权内 | `references/targets-cloud.md` + `references/techniques-info-exposure.md` / **L1** / 基线逐项偏差核查、IAM 只读推演；不变更资源 |
+| **渗透测试** | `references/targets-ai-app.md` + `references/techniques-*.md` 按信号全选 / **L0–L2** / 注入链、越权检索链、工具滥用链受控验证与攻击链还原 | `references/targets-mini-program.md` + `references/targets-api.md` / **L0–L2** / 客户端静态 + 云函数配置 + 后端链路（API 授权内） | `references/targets-cloud.md` + `references/techniques-info-exposure.md` / **L0–L1**（L2 须隔离环境） / 横向权限路径只读推演；资源变更类默认不启用 |
 
 ### 表 1c：新增任务 × 全部目标
 
-- **代码审计**（全部目标，仅 L0）：输入为授权提供的源码与 SAST 报告；按信号加载 `references/techniques/`
+- **代码审计**（全部目标，仅 L0）：输入为授权提供的源码与 SAST 报告；按信号加载 `references/techniques-*.md`
   对应文档做源码对照，产出文件:行级候选缺陷清单，全部「待核实」。
   目标侧参考：WEB / API → `injection`、`access-auth`、`xss`；APP / 小程序 → `client`；
-  AI 应用 → `references/targets/ai-app.md` + `llm-*`；云租户 → IaC 模板与策略文档静态核对（不连云）；
+  AI 应用 → `references/targets-ai-app.md` + `llm-*`；云租户 → IaC 模板与策略文档静态核对（不连云）；
   组件依赖 → `component-supply`；配置硬编码 → `info-exposure`。
-- **基线核查**（全部目标，L0/L1 只读）：按 `references/tasks/baseline-review.md` 流程，将基线条款映射到
-  目标类型后逐项核对；云租户走 `references/targets/cloud.md` 只读约束；AI 应用对照 `llm-data-privacy.md`
+- **基线核查**（全部目标，L0/L1 只读）：按 `references/tasks-baseline-review.md` 流程，将基线条款映射到
+  目标类型后逐项核对；云租户走 `references/targets-cloud.md` 只读约束；AI 应用对照 `llm-data-privacy.md`
   的权限与留存基线；产出偏差清单标「初判」。
 
 ## 二、强度上限规则（不可越级）
@@ -52,19 +52,19 @@ description: 任务类型×目标类型组合路由矩阵。当用户给出"对�
 | 基线核查 | L0/L1 | 全程只读；不变更任何配置或资源；偏差清单标「初判」 |
 
 - **内部测试环境豁免**：内部系统 / 内网测试环境 / 本地开发或测试环境，且不含真实数据、
-  不外溢到生产或外部系统的，可命中 `references/common/authorization.md` 的豁免，按 L0/L1/L2 最大强度
+  不外溢到生产或外部系统的，可命中 `references/common-authorization.md` 的豁免，按 L0/L1/L2 最大强度
   执行（含 L2 受控验证），不受上表强度上限约束；DoS 与模型资源滥用仍按各自默认禁用规则。
-- **DoS（references/techniques/dos.md）在所有组合中默认禁用**，不因任务或目标类型改变；启用仍需三项前置齐备。
-- **模型资源滥用（references/techniques/llm-data-privacy.md）同默认禁用**，比照 DoS 三项前置；测试请求遵守限速与 token 上限。
-- **AI 应用与小程序的后端接口一律转 `references/targets/api.md`**，且必须落在 API 授权清单内。
-- 任何组合发现真实敏感数据或造成意外影响，立即按 `references/common/validation-boundary.md` 停止。
+- **DoS（references/techniques-dos.md）在所有组合中默认禁用**，不因任务或目标类型改变；启用仍需三项前置齐备。
+- **模型资源滥用（references/techniques-llm-data-privacy.md）同默认禁用**，比照 DoS 三项前置；测试请求遵守限速与 token 上限。
+- **AI 应用与小程序的后端接口一律转 `references/targets-api.md`**，且必须落在 API 授权清单内。
+- 任何组合发现真实敏感数据或造成意外影响，立即按 `references/common-validation-boundary.md` 停止。
 
 ## 三、组合通则
 
-- **加载顺序**：`references/tasks/` 任务流程 → 本矩阵定位组合 → `references/targets/` 目标适配 → `references/techniques/` 按需选技术 → `references/common/` 底座贯穿。
+- **加载顺序**：`references/tasks-*.md` 任务流程 → 本矩阵定位组合 → `references/targets-*.md` 目标适配 → `references/techniques-*.md` 按需选技术 → `references/common-*.md` 底座贯穿。
 - **多目标组合**（如 WEB + 后端 API、APP + API）：分别加载对应 targets 文档，共用一套 common 底座与证据索引；产出在同一报告内分章节，**资产标识与证据编号跨目标唯一且可回溯**。
-- **后端接口归属**：移动 APP 的后端接口一律转 `references/targets/api.md`，且必须落在 API 授权清单内，不得因 APP 授权而顺带测试后端。
-- **技术库启用**：以 `references/techniques/README.md` 的信号→类型映射为准；本矩阵只规定"该组合可用哪些技术与强度上限"，不替代逐次启用清单与选择依据登记。
+- **后端接口归属**：移动 APP 的后端接口一律转 `references/targets-api.md`，且必须落在 API 授权清单内，不得因 APP 授权而顺带测试后端。
+- **技术库启用**：以 `references/techniques-README.md` 的信号→类型映射为准；本矩阵只规定"该组合可用哪些技术与强度上限"，不替代逐次启用清单与选择依据登记。
 - **产出流转**：所有组合产出均标「待核实」、定级标「初判」，经资产所有者确认后按数据契约流转；扫描候选不得直接作为报告结论。
 
 ## 四、检查清单

@@ -20,46 +20,46 @@ author: wangyi0127
 # 信息系统安全评估
 
 仅在已取得书面授权的评估活动中使用本流程；内部系统 / 内网测试环境 / 本地开发或测试环境
-命中豁免时免书面授权（见 `references/common/authorization.md`）。使用方式：**先给任务类型，再给目标类型**，
+命中豁免时免书面授权（见 `references/common-authorization.md`）。使用方式：**先给任务类型，再给目标类型**，
 本入口据此二维路由；二者任一不明确时先停止并确认。
 本文件中的资源路径均相对于技能根目录；参考资料统一从 `references/` 加载。
 
 ## 二维路由
 
-### 第一步：确定任务类型 → 加载流程（references/tasks/）
+### 第一步：确定任务类型 → 加载流程（references/tasks-*.md）
 
 | 用户任务类型 | 加载流程 | 强度与产出 |
 |---|---|---|
-| 漏洞扫描 | `references/tasks/vulnerability-scanning.md` | 广度优先、L0/L1、候选发现清单（待核实） |
-| 漏洞测试 | `references/tasks/vulnerability-testing.md` | 按漏洞类型选测、L1 为主、逐类测试清单 |
-| 渗透测试 | `references/tasks/penetration-testing.md` | 六阶段全链路、可含 L2、攻击链报告 |
-| 代码审计 | `references/tasks/code-audit.md` | 仅 L0 静态、文件:行级候选缺陷清单（待核实） |
-| 基线核查 | `references/tasks/baseline-review.md` | L0/L1 只读、基线偏差清单（初判） |
+| 漏洞扫描 | `references/tasks-vulnerability-scanning.md` | 广度优先、L0/L1、候选发现清单（待核实） |
+| 漏洞测试 | `references/tasks-vulnerability-testing.md` | 按漏洞类型选测、L1 为主、逐类测试清单 |
+| 渗透测试 | `references/tasks-penetration-testing.md` | 六阶段全链路、可含 L2、攻击链报告 |
+| 代码审计 | `references/tasks-code-audit.md` | 仅 L0 静态、文件:行级候选缺陷清单（待核实） |
+| 基线核查 | `references/tasks-baseline-review.md` | L0/L1 只读、基线偏差清单（初判） |
 
-### 第二步：确定目标类型 → 加载适配（references/targets/）
+### 第二步：确定目标类型 → 加载适配（references/targets-*.md）
 
 | 用户目标类型 | 加载适配 |
 |---|---|
-| 域名 / IP / IP 段 | `references/targets/domain-ip.md` |
-| WEB 系统 | `references/targets/web.md` |
-| WEB API | `references/targets/api.md` |
-| 移动 APP | `references/targets/mobile.md`（后端接口转 API） |
-| AI 应用 / 大模型服务 | `references/targets/ai-app.md` |
-| 微信小程序 | `references/targets/mini-program.md`（后端接口转 API） |
-| 云租户 / IAM | `references/targets/cloud.md`（全程只读） |
+| 域名 / IP / IP 段 | `references/targets-domain-ip.md` |
+| WEB 系统 | `references/targets-web.md` |
+| WEB API | `references/targets-api.md` |
+| 移动 APP | `references/targets-mobile.md`（后端接口转 API） |
+| AI 应用 / 大模型服务 | `references/targets-ai-app.md` |
+| 微信小程序 | `references/targets-mini-program.md`（后端接口转 API） |
+| 云租户 / IAM | `references/targets-cloud.md`（全程只读） |
 
 **组合落点**：任务类型与目标类型交叉后的加载文档、强度上限与产出重点，见 `references/routing-matrix.md`。
 
 ### 第三步：按需调用能力
 
-- **共用底座**（`references/common/`，所有任务必经）：授权范围、资产与攻击面侦察、证据与定级、
+- **共用底座**（`references/common-*.md`，所有任务必经）：授权范围、资产与攻击面侦察、证据与定级、
   验证边界、报告与质量校验、整改跟踪；威胁建模为可选分析。
-- **漏洞技术库**（`references/techniques/`，按任务信号选择，28 类 / 14 个文档）：前端目录、XSS、组件供应链、
+- **漏洞技术库**（`references/techniques-*.md`，按任务信号选择，28 类 / 14 个文档）：前端目录、XSS、组件供应链、
   访问认证、业务逻辑、注入接口、密码学缺陷、日志监控、信息泄露、客户端、DoS（默认禁用）；
   AI/LLM 类：提示词注入、Agent 与模型供应链、数据隐私与隔离（模型资源滥用默认禁用）。
-  索引见 `references/techniques/README.md`。
+  索引见 `references/techniques-README.md`。
 
-## 共用底座（references/common/）
+## 共用底座（references/common-*.md）
 
 - [ ] `authorization.md` — 授权、范围校验、L0/L1/L2 分级、停止条件。
 - [ ] `asset-recon.md` — 资产清单、L0/L1 侦察、攻击面清单。
