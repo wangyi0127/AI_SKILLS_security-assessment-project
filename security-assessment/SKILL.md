@@ -2,9 +2,9 @@
 name: security-assessment
 display_name: 信息系统安全评估
 display_name_en: Information System Security Assessment
-description: 用于经授权或内部测试环境豁免下的信息系统安全评估，支持漏洞扫描、漏洞测试、渗透测试、代码审计和基线核查，覆盖域名/IP、WEB、API、APP、AI应用、小程序与云租户。
-description_zh: 面向信息系统的安全评估技能：漏洞扫描、漏洞测试、渗透测试、代码审计、基线核查五大任务，覆盖域名/IP、WEB、API、移动APP、AI应用、小程序、云租户七类目标，二维路由、L0-L2 分级执行，产出可溯源报告。
-description_en: Information system security assessment skill: five tasks (vulnerability scanning, vulnerability testing, penetration testing, code audit, baseline review) across seven target types (domain/IP, WEB, API, mobile app, AI app, mini-program, cloud tenant), with 2D routing, L0-L2 execution and traceable reports.
+description: "用于经授权或内部测试环境豁免下的信息系统安全评估，支持漏洞扫描、漏洞测试、渗透测试、代码审计和基线核查，覆盖域名/IP、WEB、API、APP、AI应用、小程序与云租户。"
+description_zh: "面向信息系统的安全评估技能：漏洞扫描、漏洞测试、渗透测试、代码审计、基线核查五大任务，覆盖域名/IP、WEB、API、移动APP、AI应用、小程序、云租户七类目标，二维路由、L0-L2 分级执行，产出可溯源报告。"
+description_en: "Information system security assessment skill: five tasks (vulnerability scanning, vulnerability testing, penetration testing, code audit, baseline review) across seven target types (domain/IP, WEB, API, mobile app, AI app, mini-program, cloud tenant), with 2D routing, L0-L2 execution and traceable reports."
 examples_zh:
   - "按 security-assessment 技能，对以下授权域名做一次漏洞扫描。"
   - "用漏洞测试流程，对这个 WEB API 按目标信号选测漏洞类型。"
