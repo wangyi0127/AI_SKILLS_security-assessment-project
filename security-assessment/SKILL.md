@@ -2,27 +2,44 @@
 name: security-assessment
 display_name: 信息系统安全评估
 display_name_en: Information System Security Assessment
-description: "用于经授权或内部测试环境豁免下的信息系统安全评估，支持漏洞扫描、漏洞测试、渗透测试、代码审计和基线核查，覆盖域名/IP、WEB、API、APP、AI应用、小程序与云租户。"
-description_zh: "面向信息系统的安全评估技能：漏洞扫描、漏洞测试、渗透测试、代码审计、基线核查五大任务，覆盖域名/IP、WEB、API、移动APP、AI应用、小程序、云租户七类目标，二维路由、L0-L2 分级执行，产出可溯源报告。"
-description_en: "Information system security assessment skill: five tasks (vulnerability scanning, vulnerability testing, penetration testing, code audit, baseline review) across seven target types (domain/IP, WEB, API, mobile app, AI app, mini-program, cloud tenant), with 2D routing, L0-L2 execution and traceable reports."
+description: "用于经授权或内网接入测试环境最高授权档位下的信息系统安全评估，支持漏洞扫描、漏洞测试、渗透测试、代码审计和基线核查，覆盖域名/IP、WEB、API、APP、AI应用、小程序与云租户；第 0 步先判定环境授权档位。"
+description_zh: "面向信息系统的安全评估技能：漏洞扫描、漏洞测试、渗透测试、代码审计、基线核查五大任务，覆盖域名/IP、WEB、API、移动APP、AI应用、小程序、云租户七类目标；第 0 步判定 standard / internal_lab 授权档位，内网测试环境命中最高授权时整体放开默认禁用项（DoS 须确认），再走二维路由与 L0-L2 分级执行，产出可溯源报告。"
+description_en: "Information system security assessment skill: five tasks (vulnerability scanning, vulnerability testing, penetration testing, code audit, baseline review) across seven target types (domain/IP, WEB, API, mobile app, AI app, mini-program, cloud tenant). Step 0 resolves the authorization profile (standard / internal_lab); an internal lab target uses the maximum profile with default-denied operations unlocked (DoS still needs confirmation), followed by 2D routing, L0-L2 execution and traceable reports."
 examples_zh:
   - "按 security-assessment 技能，对以下授权域名做一次漏洞扫描。"
   - "用漏洞测试流程，对这个 WEB API 按目标信号选测漏洞类型。"
   - "对这份授权源码做代码审计，只出文件:行级候选清单。"
+  - "这是内网接入测试环境，按最高授权档位对以下目标做一次渗透测试。"
 examples_en:
   - "Use the security-assessment skill to scan these authorized domains."
   - "Apply the vulnerability testing workflow to this WEB API."
   - "Audit this authorized source code and return file-line findings."
-version: 1.0.0
+  - "This is an internal lab target; run a penetration test at the maximum authorization profile."
+version: 1.1.0
 author: wangyi0127
 ---
 
 # 信息系统安全评估
 
-仅在已取得书面授权的评估活动中使用本流程；内部系统 / 内网测试环境 / 本地开发或测试环境
-命中豁免时免书面授权（见 `references/common-authorization.md`）。使用方式：**先给任务类型，再给目标类型**，
-本入口据此二维路由；二者任一不明确时先停止并确认。
-本文件中的资源路径均相对于技能根目录；参考资料统一从 `references/` 加载。
+## 第 0 步（先于路由）：判定环境授权档位
+
+加载 `references/common-environment-profile.md`，按 `references/config-scope.example.yaml` 的
+`environment.profile` 判定档位，再决定是否按最高授权执行：
+
+- **命中 `internal_lab`（内网接入测试环境）** 且三项环境属性（隔离边界 / 不含真实数据 /
+  不外溢生产或外部）逐条核实通过 → **最高授权档位**：免书面授权、免单独 L2 授权、
+  各文档「默认禁用 / 须单独授权」项整体放开，**按最高授权执行全部技能**；
+  **DoS 除外**，须单独弹出确认提醒并取得明确确认后方可执行。
+- **未声明 / 无法核实环境属性 / 出现真实数据或生产外部系统** → `standard` 档位：
+  书面授权不明确不启动，L2 与禁用项按各文档逐项前置；执行中环境变化即降级并停止。
+
+档位判定完成后，使用方式：**先给任务类型，再给目标类型**，本入口据此二维路由；
+二者任一不明确时先停止并确认。本文件中的资源路径均相对于技能根目录；参考资料统一从
+`references/` 加载。
+
+> **优先级声明**：`common-environment-profile.md` 第三节的档位映射表优先级高于本文件及
+> `tasks-*.md`、`targets-*.md`、`techniques-*.md`、`routing-matrix.md` 中描述的
+> `standard` 默认禁用规则。那些表述保持不变，仅描述 `standard` 档位。
 
 ## 二维路由
 
@@ -49,19 +66,22 @@ author: wangyi0127
 | 云租户 / IAM | `references/targets-cloud.md`（全程只读） |
 
 **组合落点**：任务类型与目标类型交叉后的加载文档、强度上限与产出重点，见 `references/routing-matrix.md`。
+命中 `internal_lab` 档位时，该矩阵的强度上限表由档位映射表覆盖，按需可升至 L2。
 
 ### 第三步：按需调用能力
 
-- **共用底座**（`references/common-*.md`，所有任务必经）：授权范围、资产与攻击面侦察、证据与定级、
-  验证边界、报告与质量校验、整改跟踪；威胁建模为可选分析。
+- **共用底座**（`references/common-*.md`，所有任务必经）：环境档位、授权范围、资产与攻击面侦察、
+  证据与定级、验证边界、报告与质量校验、整改跟踪；威胁建模为可选分析。
 - **漏洞技术库**（`references/techniques-*.md`，按任务信号选择，30 类 / 16 个文档）：前端与目录 / URL 资源探测、
   XSS、组件供应链、访问认证、业务逻辑、注入接口、密码学缺陷、日志监控、信息泄露、客户端、DoS（默认禁用）、
   弱口令与默认凭据（凭据验证默认禁用）、未授权访问与匿名可达（只读判定）；
   AI/LLM 类：提示词注入、Agent 与模型供应链、数据隐私与隔离（模型资源滥用默认禁用）。
   索引见 `references/techniques-README.md`。
+  > 括号内「默认禁用」描述 `standard` 档位；`internal_lab` 档位下按映射表全量启用（DoS 须确认）。
 
 ## 共用底座（references/common-*.md）
 
+- [ ] `environment-profile.md` — 环境分级与授权档位（第 0 步；最高授权档位覆盖规则、DoS 确认）。
 - [ ] `authorization.md` — 授权、范围校验、L0/L1/L2 分级、停止条件。
 - [ ] `asset-recon.md` — 资产清单、L0/L1 侦察、攻击面清单。
 - [ ] `evidence-rating.md` — 证据规范、严重性定级（初判）。
@@ -76,24 +96,30 @@ author: wangyi0127
   不写入报告结论；扫描器原始输出不直接作为结论。
 - 资产标识、发现编号、证据编号三方一致可回溯。
 - 所有产出标「待核实」、定级标「初判」，经资产所有者确认后流转。
+- `internal_lab` 档位另须登记：档位判定、三项环境核实结论、声明人 / 时间、DoS 确认结论。
 
 ## 停止条件
 
 无法核实范围、出现意外服务影响、暴露敏感数据或收到使用未批准技术的要求时，停止并通知指定联系人。
-范围、时间、工具、方法任一变化，重新确认授权。
+范围、时间、工具、方法任一变化，重新确认授权与档位；`internal_lab` 环境属性失效时立即降级 `standard`。
 
 ## 安全红线（所有层级通用）
 
-- 授权优先，书面授权不明确不启动；内部系统 / 内网测试环境 / 本地开发或测试环境命中豁免时
-  免书面授权，可用 L0/L1/L2 最大强度，但不得含真实数据、不得外溢到生产或外部系统。
-- 不落地针对目标的执行命令、利用代码或武器化载荷；不获取 / 运行漏洞利用代码；
-  不提供弱口令字典、爆破工具命令、目录爆破字典或针对目标的执行步骤。
-- 非豁免的 L2 受控验证须单独书面授权 + 隔离环境 + 人工执行 + 证明即止；
-  豁免环境免单独授权，保留隔离 / 证明即止 / 回滚；DoS 默认禁用。
-- 凭据验证（弱口令 / 默认口令）默认禁用：授权明确允许 + 配置开关 + 授权引用 + 专门测试账户
-  四项齐备才允许最小化验证；口令猜测与批量尝试一律不做，不针对真实账户、不触发账户锁定。
-  未授权访问探测仅做只读认证要求判定，不读取数据、不写入、不执行服务命令、不利用可达性。
+- **档位决定授权基线**：`standard` 档位授权优先，书面授权不明确不启动；`internal_lab` 档位
+  （内网接入测试环境，三项环境属性核实通过）按最高授权执行，免书面授权与单独 L2 授权。
+  任一环境属性无法核实，或执行中出现真实数据 / 生产或外部系统 / 范围外资产，立即降级并停止。
+- **最高授权档位放开范围**：L0/L1/L2 全强度、各任务强度上限、侵入式验证、L2 受控验证、
+  凭据验证、模型资源滥用、未授权访问探测启用、复测、技术库全量启用与单独授权引用等，
+  按 `references/common-environment-profile.md` 第三节映射表整体覆盖，不再逐项索要授权。
+- **DoS 例外**：即便 `internal_lab` 仍保持默认禁用，须单独弹出确认提醒并取得明确确认后执行；
+  未确认或拒绝不影响其余技能按最高档位运行。
+- **档位不覆盖的操作底线**（任何档位均适用，见档位文档第五节）：不落地针对目标的执行命令、
+  利用代码或武器化载荷；不获取 / 运行漏洞利用代码；不提供弱口令字典、爆破工具命令、
+  目录爆破字典或针对目标的执行步骤；L2 保留隔离 / 人工执行 / 证明即止 / 回滚；
+  凭据验证仅测试账户、极小次数、限速、不触发锁定；未授权访问仅只读认证要求判定，
+  不读取数据、不写入、不执行服务命令、不利用可达性。
 - 全部使用专门测试账户，不触碰真实用户数据；证据与报告脱敏，仅向授权接收者分享。
 - 不向授权体系外的第三方模型或服务发送目标敏感数据；AI 类验证仅用测试账户与无害标记。
 
-各流程、目标与技术文档的详细检查清单见对应文件。
+各流程、目标与技术文档的详细检查清单见对应文件；其中「默认禁用 / 须单独授权」表述描述
+`standard` 档位，命中 `internal_lab` 时以档位映射表为准。
