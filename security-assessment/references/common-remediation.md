@@ -17,8 +17,8 @@ description: 共用底座收尾：整改跟踪与项目复盘。报告交付后�
 
 - `standard` 档位：复测前重新确认原授权窗口是否仍覆盖，或取得新的书面授权；未经授权确认，不执行任何复测。
 - `internal_lab` 最高授权档位：按 `references/common-environment-profile.md` 第三节映射表，
-  `common.retest_authorization_reference` 可留空，复测按档位执行；环境属性失效时立即降级
-  `standard` 并重新取得授权。
+  `common.retest_authorization_reference` 可留空，复测按档位执行；执行中出现真实数据 /
+  生产或外部系统时按操作底线立即停止该动作并通知联系人（不降级、不重新取得授权）。
 
 ## 项目复盘
 

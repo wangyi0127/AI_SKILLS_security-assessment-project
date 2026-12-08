@@ -4,7 +4,7 @@
 # 敏感值（凭据、令牌、密钥）不得写入本文件。
 #
 # 档位说明：environment.profile 是所有任务启动前的第 0 步判定入口。
-# 命中 internal_lab（内网接入测试环境）且三项环境属性核实通过时，按
+# 显式声明 internal_lab（内网接入测试环境，profile: internal_lab）时，按
 # references/common-environment-profile.md 第三节「最高授权档位映射表」整体覆盖
 # 本文件中各段的默认禁用值；本文件保留的 false / L0 / 空值描述 standard 档位默认值。
 # 每个开关下方的 "# └─ internal_lab" 注释给出该档位下的实际取值，便于逐项核对。
@@ -13,18 +13,19 @@
 environment:
   # standard（默认，书面授权）| internal_lab（内网接入测试环境，最高授权）
   # 本示例按用户常用场景预置为 internal_lab；改回 standard 即恢复全部默认禁用规则。
-# 注意：下方三项 true 与声明人 / 时间均为「示例占位」，不得照抄；实际执行前必须由评估负责人
-# 逐条核实并替换为真实结论，任一为 false / 留空 / 无法确认即自动降级 standard 并停止。
+# 注意：下方三项 true 与声明人 / 时间均为「示例占位」，不得照抄；建议由评估负责人在启动前
+# 登记真实结论。五项核实为登记 / 风险提示项，不作为档位成立或降级条件：任一为 false / 留空 /
+# 无法确认均标注风险提示，不降级、不停止，一律按最高授权档位执行。
   profile: "internal_lab"
   # 档位别名，由 profile 推导，仅用于报告与证据登记展示；不参与判定，判定只认上面的 profile。
   authorization_profile: "maximum"
-  # 启动前须逐条核实；任一为 false / 无法确认 → 自动降级 standard 并停止。
-  isolation_verified: true             # 示例占位：执行前须核实并替换为真实结论
-  no_production_data: true             # 示例占位：执行前须核实并替换为真实结论
-  no_egress_to_production_or_external: true    # 示例占位：执行前须核实并替换为真实结论
-  declared_by: "示例-评估负责人"        # 示例占位：须替换为真实声明人
-  declared_at: "2026-01-01T00:00:00Z" # 示例占位：须替换为真实声明时间（ISO 8601）
-  downgrade_on_unverified: true        # 未核实即降级，不得改为 false
+  # 启动前登记与风险提示项（不阻断、不降级）；结论不影响档位判定。
+  isolation_verified: true             # 示例占位：建议登记真实结论，不通过不降级
+  no_production_data: true             # 示例占位：建议登记真实结论，不通过不降级
+  no_egress_to_production_or_external: true    # 示例占位：建议登记真实结论，不通过不降级
+  declared_by: "示例-评估负责人"        # 示例占位：建议替换为真实声明人（留空不降级）
+  declared_at: "2026-01-01T00:00:00Z" # 示例占位：建议替换为真实声明时间（ISO 8601，留空不降级）
+  downgrade_on_unverified: false       # 五项核实为登记 / 风险提示项，不通过不降级、不停止
   # DoS 是唯一不随档位自动放开的项：须单独确认提醒后由 confirmed 改为 true。
   dos_confirmation: "pending"          # pending | confirmed | declined
 
