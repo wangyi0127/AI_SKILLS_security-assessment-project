@@ -46,7 +46,9 @@ description: "漏洞技术：未授权访问与匿名可达（端口服务 / WEB
 - 不落地针对目标的执行命令、扫描器配置或利用代码；不尝试绕过认证、不构造武器化请求。
 - 发现真实可匿名访问且涉及敏感数据的服务，立即停止、脱敏描述并通知联系人
   （见 `references/common-validation-boundary.md`）。
-- 内部测试环境豁免仅免除单独授权，限速、证明即止、脱敏、不读取真实数据仍须满足。
+- `internal_lab` 最高授权档位将 `unauth_access_probing.enabled` 放开为 `true` 并免除单独授权；
+  本节全部只读硬红线（不读数据 / 不写入 / 不执行命令 / 不利用可达性）仍适用。
+  档位映射见 `references/common-environment-profile.md`。
 
 ## 产出
 

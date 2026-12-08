@@ -10,7 +10,21 @@ description: "漏洞技术：弱口令与默认凭据（WEB 应用 / 端口服�
 才允许在受控条件下做最小化验证（见下文）。本文件不提供弱口令字典、爆破工具命令、
 爆破速率参数或针对具体目标的执行步骤。
 
-## 启用前置（实际凭据验证，缺一不可）
+## 档位覆盖（优先级高于本节默认禁用规则）
+
+本节及下文「默认禁用」「四项前置」描述 `standard` 档位。命中 `internal_lab`
+（内网接入测试环境，三项环境属性核实通过并显式声明）时，按
+`references/common-environment-profile.md` 第三节映射表：
+
+- `technique_selection.credential_testing.allowed` 放开为 `true`；
+- 「授权明确允许 / 配置开关 / 授权引用」三项由档位声明满足，`authorization_reference` 可留空；
+- `max_attempts_per_account` 由档位声明限定极小次数；
+- **专门测试账户、极小次数、限速、人工、证明即止、脱敏、不落地弱口令字典与爆破工具命令仍须满足**，
+  不对真实账户尝试、不触发账户锁定、不批量尝试。
+
+DoS 不属本技术，仍须按 `references/techniques-dos.md` 单独确认。
+
+## 启用前置（standard 档位，实际凭据验证，缺一不可）
 
 - [ ] **[前置]** 授权文件明确允许弱口令 / 凭据验证类测试，且列出允许的目标、账户与时间窗口。
 - [ ] **[前置]** `references/config-scope.example.yaml` 中 `technique_selection.credential_testing.allowed: true`。
@@ -52,7 +66,8 @@ description: "漏洞技术：弱口令与默认凭据（WEB 应用 / 端口服�
 - 不对真实用户账户、生产账户、第三方托管服务做任何凭据尝试；不造成账户锁定、告警风暴或服务影响。
 - 凭据、令牌、口令明文一律不复制入证据；证据只记录脱敏后的「策略 / 状态 / 是否被接受」结论。
 - 验证出现账户锁定、异常响应或服务影响立即停止并通知联系人；证明即止、可回滚。
-- 内部测试环境豁免仅免除单独书面授权，四项前置中的测试账户、限速、证明即止、脱敏仍须满足。
+- `internal_lab` 最高授权档位将 `credential_testing.allowed` 放开为 `true` 并免除单独书面授权；
+  本节全部硬红线仍适用。档位映射见 `references/common-environment-profile.md`。
 - 发现真实凭据或可匿名访问的服务，按 `references/common-validation-boundary.md` 停止条件处理。
 
 ## 产出

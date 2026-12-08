@@ -30,6 +30,10 @@ description: "漏洞技术库索引。汇总按漏洞类型组织的可复用核
 | `llm-data-privacy.md` | RAG 与知识库越权检索、训练 / 记忆 / 上下文泄露、多租户隔离、模型资源滥用 | L0 / L1（资源滥用默认禁用） |
 | `threat-modeling` | 见 `references/common-threat-modeling.md`（分析类，不在此目录） | 被动 |
 
+> 表中「默认禁用」标注描述 `standard` 档位；命中 `internal_lab` 最高授权档位时按
+> `references/common-environment-profile.md` 第三节映射表整体放开（全量启用 30 类 / 16 文档、
+> L2 免单独授权、凭据验证与模型资源滥用放开），**DoS 仍须单独确认提醒**。
+
 ## 二、信号 → 类型映射（按需选择）
 
 | 观察到的信号 | 建议加载 |
@@ -63,6 +67,11 @@ description: "漏洞技术库索引。汇总按漏洞类型组织的可复用核
 | 云账号 / IaC 模板 / IAM 线索 | info-exposure + `references/targets-cloud.md` |
 
 ## 三、选择规则
+
+> **优先级**：本节及第四节、第五节中「默认禁用 / 须单独授权」表述描述 `standard` 档位；
+> 命中 `internal_lab` 时按 `references/common-environment-profile.md` 第三节映射表整体覆盖：
+> `enabled_techniques` 全量启用、选择依据登记为「`internal_lab` 最高授权档位」、L2 免单独授权、
+> 凭据验证与模型资源滥用放开；**DoS 仍须单独确认提醒**。
 
 - 无信号不启用；只有「已确认」信号可作启用依据，推测项记待确认。
 - L2 类型在当前级别不足时，只做 L1 探测面梳理，验证转 L2 单独授权。
