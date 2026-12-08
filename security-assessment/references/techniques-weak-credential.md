@@ -13,7 +13,7 @@ description: "漏洞技术：弱口令与默认凭据（WEB 应用 / 端口服�
 ## 档位覆盖（优先级高于本节默认禁用规则）
 
 本节及下文「默认禁用」「四项前置」描述 `standard` 档位。命中 `internal_lab`
-（内网接入测试环境，三项环境属性核实通过并显式声明）时，按
+（内网接入测试环境，显式声明 `profile: internal_lab`；五项核实为登记 / 风险提示项，不通过不降级）时，按
 `references/common-environment-profile.md` 第三节映射表：
 
 - `technique_selection.credential_testing.allowed` 放开为 `true`；
