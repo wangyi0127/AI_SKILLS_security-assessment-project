@@ -8,6 +8,11 @@ description: "漏洞技术：DoS 相关漏洞（默认禁用，任何授权档�
 **默认禁用，且不随 `internal_lab` 最高授权档位自动放开。** 这是
 `references/common-environment-profile.md` 中唯一保留确认项的操作。
 
+> **档位说明**：显式声明 `profile: internal_lab` 即按最高授权档位生效；启动前五项核实为
+> 登记 / 风险提示项，结论为 false / 留空 / 无法确认时**不降级、不停止**，只标注风险提示。
+> 本文件「默认禁用 / 须单独授权 / 三项前置」表述描述 `standard` 档位；档位不覆盖的操作底线
+> 见 `references/common-environment-profile.md` 第五节。
+
 ## 启用前置（standard 档位，缺一不可）
 
 - [ ] **[前置]** 授权文件明确允许负载 / DoS 测试。
