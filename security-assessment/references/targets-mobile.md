@@ -5,6 +5,11 @@ description: 目标适配：移动 APP。适用于任务目标为移动应用时
 
 # 目标适配：移动 APP
 
+> **档位说明**：本文件中「默认禁用 / 须单独授权 / 四项前置 / 仅 L0/L1 / 不做实效验证」等表述描述
+> `standard` 档位；命中 `internal_lab` 最高授权档位时，按 `references/common-environment-profile.md`
+> 第三节映射表整体覆盖（免书面授权与单独 L2 授权、强度上限放开、默认禁用项放开），**DoS 仍须单独
+> 确认提醒**；档位不覆盖的操作底线见该文档第五节。
+
 通用流程见 `references/tasks-*.md`。仅分析授权登记的应用（包名 / Bundle ID）；iOS 与 Android 分开执行。
 后端接口测试转 `references/targets-api.md`，且须在 API 授权范围内。
 

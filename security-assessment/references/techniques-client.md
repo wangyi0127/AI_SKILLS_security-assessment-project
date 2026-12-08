@@ -5,6 +5,11 @@ description: 漏洞技术：客户端与移动端衔接。登记客户端侧测�
 
 # 漏洞技术：客户端与移动端衔接
 
+> **档位说明**：本文件中「默认禁用 / 须单独授权 / 四项前置 / 仅 L0/L1 / 不做实效验证」等表述描述
+> `standard` 档位；命中 `internal_lab` 最高授权档位时，按 `references/common-environment-profile.md`
+> 第三节映射表整体覆盖（免书面授权与单独 L2 授权、强度上限放开、默认禁用项放开），**DoS 仍须单独
+> 确认提醒**；档位不覆盖的操作底线见该文档第五节。
+
 本技术是「信号登记 + 转交」环节，深度客户端测试转 `references/targets-mobile.md`，后端接口转 `references/targets-api.md`。
 
 ## 核查点

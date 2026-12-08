@@ -5,6 +5,11 @@ description: "目标适配：域名、IP、IP 段。适用于任务目标为域�
 
 # 目标适配：域名 / IP / IP 段
 
+> **档位说明**：本文件中「默认禁用 / 须单独授权 / 四项前置 / 仅 L0/L1 / 不做实效验证」等表述描述
+> `standard` 档位；命中 `internal_lab` 最高授权档位时，按 `references/common-environment-profile.md`
+> 第三节映射表整体覆盖（免书面授权与单独 L2 授权、强度上限放开、默认禁用项放开），**DoS 仍须单独
+> 确认提醒**；档位不覆盖的操作底线见该文档第五节。
+
 通用流程见 `references/tasks-*.md`。本文件只描述该类目标的侦察要点与范围校验；发现的验证走 `references/common-validation-boundary.md`。
 
 ## 范围校验
