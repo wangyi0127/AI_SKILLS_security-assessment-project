@@ -23,7 +23,7 @@ description: 共用底座：验证边界与停止条件。所有任务类型共�
 - **凭据类验证**（弱口令 / 默认凭据）在 `standard` 档位默认禁用：须授权明确允许 + 配置开关 +
   授权引用 + 专门测试账户四项齐备，且仅对测试账户做极小次数、限速、人工的最小化验证；
   不针对真实账户、不触发账户锁定、不批量尝试、不落地弱口令字典或爆破工具命令。
-  **`internal_lab` 档位**：`credential_testing.allowed` 放开为 `true`，授权类前置由档位声明满足；
+  **`internal_lab` 档位**：`technique_selection.credential_testing.allowed` 放开为 `true`，授权类前置由档位声明满足；
   测试账户、极小次数、限速、人工、证明即止、脱敏仍须满足。
 - **模型资源滥用**在 `standard` 档位默认禁用；**`internal_lab` 档位放开**，仍遵守限速、
   token 上限、仅测试数据与无害标记。

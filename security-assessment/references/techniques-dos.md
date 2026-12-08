@@ -1,6 +1,6 @@
 ---
 name: technique-dos
-description: 漏洞技术：DoS 相关漏洞（默认禁用，任何授权档位均不自动放开）。standard 档位须授权文件明确允许、配置开关 allowed 为 true 且授权引用非空；internal_lab 最高授权档位下仍须单独弹出确认提醒并取得明确确认（environment.dos_confirmation: confirmed）后方可执行 L2 低强度验证。优先静态判定，禁止分布式压测、业务高峰测试与第三方托管目标。触发场景：DoS 漏洞评估、资源耗尽缺陷核查、DoS 确认提醒、授权档位核对。
+description: "漏洞技术：DoS 相关漏洞（默认禁用，任何授权档位均不自动放开）。standard 档位须授权文件明确允许、配置开关 allowed 为 true 且授权引用非空；internal_lab 最高授权档位下仍须单独弹出确认提醒并取得明确确认（environment.dos_confirmation: confirmed）后方可执行 L2 低强度验证。优先静态判定，禁止分布式压测、业务高峰测试与第三方托管目标。触发场景：DoS 漏洞评估、资源耗尽缺陷核查、DoS 确认提醒、授权档位核对。"
 ---
 
 # 漏洞技术：DoS 相关漏洞（默认禁用 · 唯一档位例外）
@@ -12,7 +12,7 @@ description: 漏洞技术：DoS 相关漏洞（默认禁用，任何授权档位
 
 - [ ] **[前置]** 授权文件明确允许负载 / DoS 测试。
 - [ ] **[前置]** `references/config-scope.example.yaml` 中 `technique_selection.dos_testing.allowed: true`。
-- [ ] **[前置]** `dos_testing.authorization_reference` 非空（单独授权引用）。
+- [ ] **[前置]** `technique_selection.dos_testing.authorization_reference` 非空（单独授权引用）。
 
 ## 最高授权档位下的确认提醒（internal_lab）
 

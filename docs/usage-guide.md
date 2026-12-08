@@ -62,7 +62,8 @@ security-assessment/
 **进入 `internal_lab` 的前提（启动前逐条核实，缺一即自动降级 `standard` 并停止）**：
 隔离边界已核实、不含真实生产数据与真实用户数据、影响不外溢到生产或外部系统，
 并在 `config-scope.example.yaml` 的 `environment` 段显式声明 `profile: internal_lab`、
-登记声明人与声明时间。分档依据是**环境属性**，不是 IP 是否属于内网网段。
+登记声明人与声明时间、核验目标清单落在登记范围内——**合计五项核实，任一缺失即自动降级 `standard` 并停止**。
+分档依据是**环境属性**，不是 IP 是否属于内网网段。
 执行中出现真实数据 / 生产或外部系统 / 范围外资产，立即退出档位、降级并停止。
 
 **最高授权档位整体放开**（完整映射见档位文档第三节）：免书面授权与登记、免单独 L2 授权、
@@ -91,7 +92,7 @@ L0/L1/L2 最大强度与各任务强度上限、侵入式验证、L2 受控验�
 |---|---|---|---|
 | L0 | 被动侦察 | 公开信息、被动 DNS、证书透明度日志、所有者提供资料 | 基础范围授权即可 |
 | L1 | 主动探测 | 子域枚举、端口与服务识别、版本指纹、目录与端点枚举 | 授权明确允许主动探测，遵守速率、并发与时间窗口 |
-| L2 | 受控验证 | PoC 验证、利用尝试、权限提升、数据变更类用例 | 单独书面授权 + 隔离环境 + 人工执行 + 证明即止 |
+| L2 | 受控验证 | PoC 验证、利用尝试、权限提升、数据变更类用例 | 单独书面授权 + 隔离环境 + 人工执行 + 证明即止 + 回滚说明（五项） |
 
 ### L2 的五项闸门
 
@@ -112,7 +113,7 @@ L0/L1/L2 最大强度与各任务强度上限、侵入式验证、L2 受控验�
 
 | 任务类型 | 强度上限 | 说明 |
 |---|---|---|
-| 漏洞扫描 | L1 | 广度优先，任何情况下不做 L2；需 PoC 确认的转漏洞测试或渗透测试 |
+| 漏洞扫描 | L1 | 广度优先，`standard` 档位不做 L2；需 PoC 确认的转漏洞测试或渗透测试 |
 | 漏洞测试 | L1（默认） | L2 用例须单独书面授权 + 隔离环境 + 人工 + 证明即止 |
 | 渗透测试 | L0–L2 | 按授权强度执行，L2 不默认升级，须逐项授权 |
 | 代码审计 | L0 | 纯静态，不执行目标代码、不连接目标环境 |
@@ -173,12 +174,12 @@ APP 后端接口须在 API 授权内）。
 
 ### 第 3 步：走共用底座（references/common-*.md）
 
-- `environment-profile.md`：第 0 步判定档位、核实环境属性、套用映射表、DoS 确认。
-- `authorization.md`：确认范围与 L0/L1/L2 级别。
-- `asset-recon.md`：产出攻击面清单（下游只用「已确认」项）。
-- `evidence-rating.md`：证据登记 + 严重性初判。
-- `validation-boundary.md`：L2 单独授权（`internal_lab` 免）+ 隔离环境 + 证明即止。
-- `reporting.md`：报告编写 + 质量校验；`remediation.md`：整改跟踪。
+- `common-environment-profile.md`：第 0 步判定档位、核实环境属性、套用映射表、DoS 确认。
+- `common-authorization.md`：确认范围与 L0/L1/L2 级别。
+- `common-asset-recon.md`：产出攻击面清单（下游只用「已确认」项）。
+- `common-evidence-rating.md`：证据登记 + 严重性初判。
+- `common-validation-boundary.md`：L2 五项闸门（`internal_lab` 免单独书面授权，保留其余四项）。
+- `common-reporting.md`：报告编写 + 质量校验；`common-remediation.md`：整改跟踪。
 
 ### 第 4 步：按需调用技术库（references/techniques-*.md）
 
@@ -191,12 +192,12 @@ APP 后端接口须在 API 授权内）。
   不下载含真实敏感数据的内容，不提供目录爆破字典或执行命令。
 - **弱口令与默认凭据（`techniques-weak-credential.md`）**：`standard` 档位默认禁用凭据验证，
   只做口令策略、默认凭据配置面与登录防护面核查，启用验证须四项前置齐备；
-  `internal_lab` 档位放开 `credential_testing.allowed`，授权类前置由档位声明满足。
+  `internal_lab` 档位放开 `technique_selection.credential_testing.allowed`，授权类前置由档位声明满足。
   任何档位均不提供弱口令字典、爆破工具命令，不针对真实账户、不触发账户锁定。
 - **未授权访问（`techniques-unauth-access.md`）**：仅只读判定是否要求认证 / 是否疑似匿名可达，
   不读取数据、不写入、不执行服务命令、不利用可达性（任何档位均适用）。
 - **AI/LLM 类**：仅用测试账户与无害标记，不向授权体系外的第三方模型发送目标敏感数据；
-  模型资源滥用（`llm-data-privacy.md`）`standard` 档位默认禁用（比照 DoS 三项前置），
+  模型资源滥用（`techniques-llm-data-privacy.md`）`standard` 档位默认禁用（比照 DoS 三项前置），
   `internal_lab` 档位放开，仍遵守限速与 token 上限。
 
 ### 第 5 步：交付与跟进

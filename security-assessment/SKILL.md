@@ -27,7 +27,8 @@ author: wangyi0127
 `environment.profile` 判定档位，再决定是否按最高授权执行：
 
 - **命中 `internal_lab`（内网接入测试环境）** 且三项环境属性（隔离边界 / 不含真实数据 /
-  不外溢生产或外部）逐条核实通过 → **最高授权档位**：免书面授权、免单独 L2 授权、
+  不外溢生产或外部）核实通过，并完成声明人 / 时间与范围登记（合计五项，缺一即降级）
+  → **最高授权档位**：免书面授权、免单独 L2 授权、
   各文档「默认禁用 / 须单独授权」项整体放开，**按最高授权执行全部技能**；
   **DoS 除外**，须单独弹出确认提醒并取得明确确认后方可执行。
 - **未声明 / 无法核实环境属性 / 出现真实数据或生产外部系统** → `standard` 档位：
@@ -36,6 +37,12 @@ author: wangyi0127
 档位判定完成后，使用方式：**先给任务类型，再给目标类型**，本入口据此二维路由；
 二者任一不明确时先停止并确认。本文件中的资源路径均相对于技能根目录；参考资料统一从
 `references/` 加载。
+
+**文件命名约定**：`common-*.md`（共用底座）、`tasks-*.md`（任务流程）、`targets-*.md`（目标适配）、
+`techniques-*.md`（漏洞技术库）；frontmatter 的 `name` 采用单数前缀（`common-*` / `task-*` /
+`target-*` / `technique-*`）。文档内不带路径的裸文件名均指 `references/` 下的同名文件；
+`techniques-README.md` 信号映射表中的技术 ID 不带 `.md`，对应 `references/techniques-<ID>.md`；
+`SKILL.md` 指技能根目录的入口文件，不在 `references/` 下。
 
 > **优先级声明**：`common-environment-profile.md` 第三节的档位映射表优先级高于本文件及
 > `tasks-*.md`、`targets-*.md`、`techniques-*.md`、`routing-matrix.md` 中描述的
@@ -81,14 +88,14 @@ author: wangyi0127
 
 ## 共用底座（references/common-*.md）
 
-- [ ] `environment-profile.md` — 环境分级与授权档位（第 0 步；最高授权档位覆盖规则、DoS 确认）。
-- [ ] `authorization.md` — 授权、范围校验、L0/L1/L2 分级、停止条件。
-- [ ] `asset-recon.md` — 资产清单、L0/L1 侦察、攻击面清单。
-- [ ] `evidence-rating.md` — 证据规范、严重性定级（初判）。
-- [ ] `validation-boundary.md` — 禁止自动利用、L2 单独授权、证明即止、脱敏。
-- [ ] `reporting.md` — 报告编写、攻击链还原、三层修复、质量校验。
-- [ ] `remediation.md` — 整改跟踪、复测授权、复盘。
-- `threat-modeling.md` — 可选分析，全程被动。
+- [ ] `common-environment-profile.md` — 环境分级与授权档位（第 0 步；最高授权档位覆盖规则、DoS 确认）。
+- [ ] `common-authorization.md` — 授权、范围校验、L0/L1/L2 分级、停止条件。
+- [ ] `common-asset-recon.md` — 资产清单、L0/L1 侦察、攻击面清单。
+- [ ] `common-evidence-rating.md` — 证据规范、严重性定级（初判）。
+- [ ] `common-validation-boundary.md` — 禁止自动利用、L2 单独授权、证明即止、脱敏。
+- [ ] `common-reporting.md` — 报告编写、攻击链还原、三层修复、质量校验。
+- [ ] `common-remediation.md` — 整改跟踪、复测授权、复盘。
+- `common-threat-modeling.md` — 可选分析，全程被动。
 
 ## 数据契约
 

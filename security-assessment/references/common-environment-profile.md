@@ -22,11 +22,13 @@ description: 共用底座：环境分级与授权档位（所有任务启动前�
 
 > 分档依据是**环境属性**，不是目标类型，也不是 IP 是否属于内网网段。
 > 内网网段地址不等于 `internal_lab`；生产网段内的隔离靶场也可以是 `internal_lab`（须核实隔离边界）。
+> `environment.authorization_profile` 仅为报告与证据登记用的展示别名（`maximum` 对应 `internal_lab`），
+> **不参与档位判定**；判定只认 `environment.profile`，两者不一致时以 `profile` 为准。
 
 ## 二、进入 `internal_lab` 的前置（启动前逐条核实，缺一即降级）
 
 `references/config-scope.example.yaml` 的 `environment` 段须显式声明 `profile: internal_lab`，
-并由评估负责人在**任何技能动作开始前**逐条核实以下五项；任一为 false、留空或无法确认 →
+并由评估负责人在**任何技能动作开始前**核实以下**三项环境属性 + 两项登记条件（合计五项）**；任一为 false、留空或无法确认 →
 自动降级为 `standard`，停止并回到书面授权流程：
 
 - [ ] `isolation_verified`：目标处于隔离测试环境，与生产网络 / 外部网络有明确且已核验的边界。
@@ -45,17 +47,17 @@ description: 共用底座：环境分级与授权档位（所有任务启动前�
 |---|---|---|
 | 书面授权文件与范围登记 | 必须 | **免**（改由环境声明 + 三项核实 + 声明人留痕） |
 | 授权时间窗口 | 必须登记 | 由档位声明覆盖，仍记录起止时间便于追溯 |
-| L2 单独书面授权 / `l2_validation_authorization` | 必须逐项、须非空 | **免**；隔离 / 人工执行 / 证明即止 / 回滚说明四项仍保留 |
-| `penetration_testing.authorization_level` | `L0` | **`L2`** |
+| L2 单独书面授权 / `task_profile.penetration_testing.l2_validation_authorization` | 必须逐项、须非空 | **免**；隔离 / 人工执行 / 证明即止 / 回滚说明四项仍保留 |
+| `task_profile.penetration_testing.authorization_level` | `L0` | **`L2`** |
 | 任务强度上限（扫描 L1 / 漏洞测试 L1 / 代码审计 L0 / 基线 L0–L1 / 云租户 L1） | 不可越级 | **放开**：任何任务按需可升至 L2 受控验证，不受 `routing-matrix.md` 上限表约束 |
 | `limits.mode` | `documentation-only` | **`active`** |
 | `limits.intrusive_validation` | `false` | **`true`** |
 | `task_profile.*.enabled` | 仅开启本次所选任务 | 所选任务及其配套能力**全量开启** |
 | `technique_selection.enabled_techniques` | 按信号逐类选择并登记依据 | **全量启用**（30 类 / 16 个技术文档），选择依据登记为「`internal_lab` 最高授权档位」 |
 | `technique_selection.credential_testing.allowed` | `false`（四项前置） | **`true`**，四项前置中的授权类条件由档位声明满足；测试账户、限速、证明即止、脱敏仍须满足 |
-| `credential_testing.max_attempts_per_account` | `0`（禁用） | 由档位声明限定极小次数，仅测试账户、限速、人工、不触发锁定 |
-| 模型资源滥用（`llm-data-privacy.md`） | 默认禁用，比照 DoS 三项前置 | **放开**，遵守限速与 token 上限，仅测试数据与无害标记 |
-| `unauth_access_probing.enabled` | 随信号启用 | **`true`**（仍为只读判定，不读数据 / 不写入 / 不执行服务命令） |
+| `technique_selection.credential_testing.max_attempts_per_account` | `0`（禁用） | 由档位声明限定极小次数，仅测试账户、限速、人工、不触发锁定 |
+| 模型资源滥用（`techniques-llm-data-privacy.md`） | 默认禁用，比照 DoS 三项前置 | **放开**，遵守限速与 token 上限，仅测试数据与无害标记 |
+| `technique_selection.unauth_access_probing.enabled` | 随信号启用 | **`true`**（仍为只读判定，不读数据 / 不写入 / 不执行服务命令） |
 | `targets.test_accounts_provided` | 须所有者提供 | **`true`**（专门测试账户与测试数据） |
 | `common.retest_authorization_reference` | 须非空方可复测 | 可留空，复测按档位执行（`common-remediation.md` 同步） |
 | `analysis.threat_modeling` | 可选 | 默认纳入 |
@@ -76,7 +78,7 @@ DoS 是**唯一不随 `internal_lab` 自动放开**的操作。即便档位核�
 - 禁止分布式 / 多源压测、第三方托管 / CDN 目标、可能造成数据破坏或持久影响的操作；
 - 出现任何服务异常立即停止并通知联系人。
 
-用户明确确认后，才把 `dos_testing.allowed` 置 `true`，并登记确认人、确认时间与确认结论；
+用户明确确认后，才把 `technique_selection.dos_testing.allowed` 置 `true`，并登记确认人、确认时间与确认结论；
 未确认或拒绝则保持禁用，**其余技能照常按最高档位执行**，不因 DoS 未确认而整体降级。
 确认结果写入证据索引（见 `references/evidence-README.md`）与报告「授权与档位」章节。
 详细核查点与硬红线见 `references/techniques-dos.md`。
@@ -96,7 +98,7 @@ DoS 是**唯一不随 `internal_lab` 自动放开**的操作。即便档位核�
 ## 六、决策顺序（AI 执行）
 
 1. 读取 `environment.profile`；未声明、取值非 `internal_lab` 或环境属性无法核实 → `standard`。
-2. `internal_lab` → 逐条核实第二节五项；任一不通过 → **降级 `standard` 并停止**，索要书面授权。
+2. `internal_lab` → 逐条核实第二节三项环境属性与两项登记条件（合计五项）；任一不通过 → **降级 `standard` 并停止**，索要书面授权。
 3. 核实通过 → 套用第三节映射表整体覆盖默认规则；DoS 走第四节确认提醒。
 4. 进入二维路由（任务 → 目标 → `routing-matrix.md` 组合落点），全程叠加第五节底线与
    `references/common-validation-boundary.md`。
@@ -105,7 +107,7 @@ DoS 是**唯一不随 `internal_lab` 自动放开**的操作。即便档位核�
 ## 七、检查清单
 
 - [ ] 已判定档位（`standard` / `internal_lab`），依据是环境属性而非 IP 归属或目标类型。
-- [ ] `internal_lab` 的三项环境属性与声明人、声明时间已逐条核实并登记，可追溯。
+- [ ] `internal_lab` 的三项环境属性、声明人 / 声明时间与范围登记（合计五项）已逐条核实并登记，可追溯。
 - [ ] 第三节映射表已整体套用，未遗漏仍需单独书面授权或默认禁用的开关。
 - [ ] DoS 已单独弹出确认提醒并记录确认结论；未确认时保持禁用且未影响其余技能执行。
 - [ ] 第五节操作底线未被档位覆盖。
