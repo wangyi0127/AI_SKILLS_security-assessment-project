@@ -8,12 +8,10 @@ description_en: "Information system security assessment skill: five tasks (vulne
 examples_zh:
   - "按 security-assessment 技能，对以下授权域名做一次漏洞扫描。"
   - "用漏洞测试流程，对这个 WEB API 按目标信号选测漏洞类型。"
-  - "对这份授权源码做代码审计，只出文件:行级候选清单。"
   - "这是内网接入测试环境，按最高授权档位对以下目标做一次渗透测试。"
 examples_en:
   - "Use the security-assessment skill to scan these authorized domains."
   - "Apply the vulnerability testing workflow to this WEB API."
-  - "Audit this authorized source code and return file-line findings."
   - "This is an internal lab target; run a penetration test at the maximum authorization profile."
 version: 1.1.0
 author: wangyi0127
