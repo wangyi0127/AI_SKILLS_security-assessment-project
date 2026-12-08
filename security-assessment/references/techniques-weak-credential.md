@@ -18,7 +18,7 @@ description: "漏洞技术：弱口令与默认凭据（WEB 应用 / 端口服�
 
 - `technique_selection.credential_testing.allowed` 放开为 `true`；
 - 「授权明确允许 / 配置开关 / 授权引用」三项由档位声明满足，`authorization_reference` 可留空；
-- `max_attempts_per_account` 由档位声明限定极小次数；
+- `technique_selection.credential_testing.max_attempts_per_account` 由档位声明限定极小次数；
 - **专门测试账户、极小次数、限速、人工、证明即止、脱敏、不落地弱口令字典与爆破工具命令仍须满足**，
   不对真实账户尝试、不触发账户锁定、不批量尝试。
 
@@ -28,7 +28,7 @@ DoS 不属本技术，仍须按 `references/techniques-dos.md` 单独确认。
 
 - [ ] **[前置]** 授权文件明确允许弱口令 / 凭据验证类测试，且列出允许的目标、账户与时间窗口。
 - [ ] **[前置]** `references/config-scope.example.yaml` 中 `technique_selection.credential_testing.allowed: true`。
-- [ ] **[前置]** `credential_testing.authorization_reference` 非空（单独授权引用）。
+- [ ] **[前置]** `technique_selection.credential_testing.authorization_reference` 非空（单独授权引用）。
 - [ ] **[前置]** 专门测试账户 / 测试服务已由所有者提供并登记（`test_accounts_only` 不得改为 false）。
 
 任一前置缺失时，只执行下列 L0 / L1 核查，验证动作一律禁用并记入启用清单。
@@ -57,7 +57,7 @@ DoS 不属本技术，仍须按 `references/techniques-dos.md` 单独确认。
       不执行服务命令（与 `references/techniques-unauth-access.md` 的匿名可达判定合并执行）。
 - [ ] **[L1]** 与 `references/techniques-component-supply.md` 的版本指纹交叉核对，
       把「该版本默认凭据公告」作为待核实线索登记，不据此下结论。
-- [ ] **[验证·默认禁用]** 仅在前置齐备时，于隔离 / 豁免环境对授权内服务做单账户最小化确认，
+- [ ] **[验证·默认禁用]** 仅在前置齐备时，于隔离 / `internal_lab` 环境对授权内服务做单账户最小化确认，
       证明即止；不得连接未授权端口、不得拖库、不得写入数据。
 
 ## 硬红线
@@ -66,7 +66,7 @@ DoS 不属本技术，仍须按 `references/techniques-dos.md` 单独确认。
 - 不对真实用户账户、生产账户、第三方托管服务做任何凭据尝试；不造成账户锁定、告警风暴或服务影响。
 - 凭据、令牌、口令明文一律不复制入证据；证据只记录脱敏后的「策略 / 状态 / 是否被接受」结论。
 - 验证出现账户锁定、异常响应或服务影响立即停止并通知联系人；证明即止、可回滚。
-- `internal_lab` 最高授权档位将 `credential_testing.allowed` 放开为 `true` 并免除单独书面授权；
+- `internal_lab` 最高授权档位将 `technique_selection.credential_testing.allowed` 放开为 `true` 并免除单独书面授权；
   本节全部硬红线仍适用。档位映射见 `references/common-environment-profile.md`。
 - 发现真实凭据或可匿名访问的服务，按 `references/common-validation-boundary.md` 停止条件处理。
 

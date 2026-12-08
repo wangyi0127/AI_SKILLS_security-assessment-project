@@ -5,6 +5,11 @@ description: "漏洞技术：未授权访问与匿名可达（端口服务 / WEB
 
 # 漏洞技术：未授权访问与匿名可达（端口服务 / WEB 资源）
 
+> **档位说明**：本文件中「默认禁用 / 须单独授权 / 四项前置 / 仅 L0/L1 / 不做实效验证」等表述描述
+> `standard` 档位；命中 `internal_lab` 最高授权档位时，按 `references/common-environment-profile.md`
+> 第三节映射表整体覆盖（免书面授权与单独 L2 授权、强度上限放开、默认禁用项放开），**DoS 仍须单独
+> 确认提醒**；档位不覆盖的操作底线见该文档第五节。
+
 面向「服务或资源是否可在无有效凭据下访问」这一类暴露面，与
 `references/techniques-access-auth.md` 的越权（有凭据但越界）、
 `references/techniques-weak-credential.md` 的弱口令（凭据强度）互补。
@@ -46,7 +51,7 @@ description: "漏洞技术：未授权访问与匿名可达（端口服务 / WEB
 - 不落地针对目标的执行命令、扫描器配置或利用代码；不尝试绕过认证、不构造武器化请求。
 - 发现真实可匿名访问且涉及敏感数据的服务，立即停止、脱敏描述并通知联系人
   （见 `references/common-validation-boundary.md`）。
-- `internal_lab` 最高授权档位将 `unauth_access_probing.enabled` 放开为 `true` 并免除单独授权；
+- `internal_lab` 最高授权档位将 `technique_selection.unauth_access_probing.enabled` 放开为 `true` 并免除单独授权；
   本节全部只读硬红线（不读数据 / 不写入 / 不执行命令 / 不利用可达性）仍适用。
   档位映射见 `references/common-environment-profile.md`。
 

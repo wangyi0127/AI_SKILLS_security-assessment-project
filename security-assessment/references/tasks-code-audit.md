@@ -17,7 +17,7 @@ description: 任务流程：白盒代码审计。适用于用户明确任务类�
    命令行入口与外部数据源，形成入口清单。
 3. **静态核查** — 按信号加载 `references/techniques-*.md` 对应文档做源码对照：
    污点传播（Source → Sink）路径、鉴权与越权逻辑、加密与密钥使用、
-   组件与依赖版本（对照 `component-supply.md`）、配置与硬编码（对照 `info-exposure.md`）。
+   组件与依赖版本（对照 `techniques-component-supply.md`）、配置与硬编码（对照 `techniques-info-exposure.md`）。
 4. **SAST 结果复核** — 逐条初筛误报（不可达路径、净化覆盖、版本误判），记录判定依据。
 5. **产出** — 每项缺陷：位置（文件:行）→ 缺陷原理 → 利用前提 → 初判严重性（依
    `references/common-evidence-rating.md`）→ 修复方向（三层：缓解 / 根治 / 加固）。
