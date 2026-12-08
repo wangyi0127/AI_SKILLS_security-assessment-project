@@ -14,7 +14,7 @@ description: 任务类型×目标类型组合路由矩阵。当用户给出"对�
 
 | 任务 ＼ 目标 | 域名 / IP / IP 段 | WEB 系统 | WEB API | 移动 APP |
 |---|---|---|---|---|
-| **漏洞扫描** | `references/targets-domain-ip.md` + `references/techniques-component-supply.md`、`info-exposure.md` / **L0–L1** / 攻击面清单、组件版本指纹、公开公告候选，全部「待核实」 | `references/targets-web.md` + `references/techniques-frontend-directory.md`、`info-exposure.md` / **L0–L1** / 前端暴露面、目录与配置文件可达性、安全响应头缺失 | `references/targets-api.md` + `references/techniques-injection.md`、`access-auth.md`（仅 L1 探测面） / **L0–L1** / 端点清单、令牌暴露面、参数校验面；不做实效验证 | `references/targets-mobile.md` + `references/techniques-client.md`、`component-supply.md` / **L0–L1** / 仅静态与配置面；**不做动态运行、不做后端接口扫描** |
+| **漏洞扫描** | `references/targets-domain-ip.md` + `references/techniques-component-supply.md`、`info-exposure.md`、`unauth-access.md`、`weak-credential.md`（仅配置面） / **L0–L1** / 攻击面清单、组件版本指纹、公开公告候选、端口服务认证要求只读判定，全部「待核实」；不做凭据验证 | `references/targets-web.md` + `references/techniques-frontend-directory.md`、`info-exposure.md`、`unauth-access.md` / **L0–L1** / 前端暴露面、目录 / URL 资源探测与状态码判定、配置文件可达性、免认证可达面、安全响应头缺失 | `references/targets-api.md` + `references/techniques-injection.md`、`access-auth.md`（仅 L1 探测面） / **L0–L1** / 端点清单、令牌暴露面、参数校验面；不做实效验证 | `references/targets-mobile.md` + `references/techniques-client.md`、`component-supply.md` / **L0–L1** / 仅静态与配置面；**不做动态运行、不做后端接口扫描** |
 | **漏洞测试** | `references/targets-domain-ip.md` + `references/techniques-component-supply.md` / **L1** / 逐组件公告匹配、版本交叉核对，适用性待核实 | `references/targets-web.md` + `references/techniques-access-auth.md`、`logic.md`、`injection.md` / **L1**（L2 须单独授权） / 越权、业务逻辑、注入探测面逐类核查 | `references/targets-api.md` + `references/techniques-access-auth.md`、`injection.md`、`logic.md` / **L1**（L2 须单独授权） / BOLA/BFLA、令牌、批量赋值、资源滥用探测面 | `references/targets-mobile.md` + `references/techniques-client.md`；后端转 `references/targets-api.md` / **L1** / 本地存储、导出组件、证书校验配置；后端接口须在 API 授权内 |
 | **渗透测试** | `references/targets-domain-ip.md` + `references/techniques-*.md` 按信号全选 / **L0–L2** / 攻击链视角，含受控验证与横向路径梳理（授权内） | `references/targets-web.md` + `references/techniques-*.md` 按信号全选 / **L0–L2** / 完整用例链、L2 实效验证、攻击链还原报告 | `references/targets-api.md` + `references/techniques-*.md` 按信号全选 / **L0–L2** / 越权链、令牌缺陷、业务逻辑链验证 | `references/targets-mobile.md` + `references/targets-api.md` / **L0–L2** / 客户端静态 + Deeplink / 证书校验 L2 验证，后端转 API |
 
@@ -56,6 +56,12 @@ description: 任务类型×目标类型组合路由矩阵。当用户给出"对�
   执行（含 L2 受控验证），不受上表强度上限约束；DoS 与模型资源滥用仍按各自默认禁用规则。
 - **DoS（references/techniques-dos.md）在所有组合中默认禁用**，不因任务或目标类型改变；启用仍需三项前置齐备。
 - **模型资源滥用（references/techniques-llm-data-privacy.md）同默认禁用**，比照 DoS 三项前置；测试请求遵守限速与 token 上限。
+- **凭据验证（references/techniques-weak-credential.md）在所有组合中默认禁用**：授权明确允许 + 配置开关 +
+  授权引用 + 专门测试账户四项齐备才允许最小化验证；漏洞扫描 / 代码审计 / 基线核查组合一律不做，
+  仅保留口令策略与默认凭据的配置面核查。
+- **未授权访问探测（references/techniques-unauth-access.md）在所有组合中仅做只读认证要求判定**：
+  不读取 / 不复制数据、不写入、不执行服务命令、不利用匿名可达性；目录 / URL 资源探测
+  （references/techniques-frontend-directory.md）只登记路径与状态码，不下载含敏感数据的内容。
 - **AI 应用与小程序的后端接口一律转 `references/targets-api.md`**，且必须落在 API 授权清单内。
 - 任何组合发现真实敏感数据或造成意外影响，立即按 `references/common-validation-boundary.md` 停止。
 

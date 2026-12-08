@@ -90,7 +90,7 @@ analysis:
 # 漏洞测试技术选择（对应 references/tasks-vulnerability-testing.md 与 references/techniques-*.md）。
 technique_selection:
   # 本次启用的技术 ID（见 references/techniques-README.md）；未列入的不启用。
-  enabled_techniques: []   # 例如 ["frontend-directory", "xss", "access-auth"]（取值见 references/techniques-README.md）
+  enabled_techniques: []   # 例如 ["frontend-directory", "weak-credential", "unauth-access", "xss", "access-auth"]
   # 选择依据：逐类写明触发信号 / 不启用原因，随启用清单一并归档。
   selection_basis: ""
   # DoS 类（references/techniques-dos.md）默认禁用；启用须同时满足三项前置条件。
@@ -98,6 +98,18 @@ technique_selection:
     allowed: false
     authorization_reference: ""   # 留空表示未取得，DoS 一律禁用
     manual_only: true             # 不得改为 false
+  # 凭据验证（references/techniques-weak-credential.md）默认禁用；
+  # 启用须同时满足四项前置，缺一即禁用——期间只做 L0/L1 策略与配置面核查。
+  # 本库不提供弱口令字典、爆破工具命令或字典内容；字典与凭据值不得写入本文件。
+  credential_testing:
+    allowed: false
+    authorization_reference: ""   # 留空表示未取得，凭据验证一律禁用
+    test_accounts_only: true      # 不得改为 false；仅专门测试账户 / 测试服务
+    max_attempts_per_account: 0   # 0 表示禁用；启用时由授权文件限定极小次数，避免账户锁定
+  # 未授权访问探测（references/techniques-unauth-access.md）为只读判定，随信号启用即可；
+  # 该开关只登记是否纳入本次启用清单，不改变"不读取 / 不写入 / 不执行服务命令"的红线。
+  unauth_access_probing:
+    enabled: false
 
 # 共用底座配套（对应 references/common-*.md）。
 common:

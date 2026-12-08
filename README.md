@@ -26,7 +26,7 @@
 - `security-assessment/references/routing-matrix.md` — 任务 × 目标组合路由与强度上限。
 - `security-assessment/references/tasks-*.md` — 任务流程：漏洞扫描 / 漏洞测试 / 渗透测试 / 代码审计 / 基线核查。
 - `security-assessment/references/targets-*.md` — 目标适配：域名 IP / WEB / API / 移动 APP / AI 应用 / 小程序 / 云租户。
-- `security-assessment/references/techniques-*.md` — 漏洞技术库（28 类按漏洞类型按需组合，DoS 与模型资源滥用默认禁用）。
+- `security-assessment/references/techniques-*.md` — 漏洞技术库（30 类按漏洞类型按需组合，含目录 / URL 资源探测、弱口令与默认凭据、未授权访问；DoS、模型资源滥用与凭据验证默认禁用，未授权访问仅只读判定）。
 - `security-assessment/references/common-*.md` — 共用底座：授权、资产侦察、证据定级、验证边界、报告、整改。
 - `security-assessment/references/config-scope.example.yaml` — 二维配置示例，使用仅供文档示例的地址。
 - `security-assessment/references/evidence-README.md` — 证据目录使用说明。
@@ -74,7 +74,8 @@
 - 触发了任务或目标，但未取得 / 未提及书面授权 → 先停下，要求提供授权文件编号
   （对应 `security-assessment/templates/authorization-scope.md`），不得继续。
 - 任务与目标只给出其一 → 只确认缺失的另一个维度，不启动。
-- 出现 DoS / 模型资源滥用 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则。
+- 出现 DoS / 模型资源滥用 / 弱口令爆破 / 凭据攻击 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则；
+  弱口令只保留策略与配置面核查，未授权访问只保留只读认证要求判定。
 
 ## 建议流程
 

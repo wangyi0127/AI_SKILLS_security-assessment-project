@@ -27,7 +27,7 @@ security-assessment/
 │   ├── routing-matrix.md         组合路由与强度上限
 │   ├── tasks-*.md                任务流程（5）
 │   ├── targets-*.md              目标适配（7）
-│   ├── techniques-*.md           漏洞技术库（14 + 索引）
+│   ├── techniques-*.md           漏洞技术库（16 + 索引）
 │   ├── common-*.md               共用底座（7）
 │   ├── config-scope.example.yaml 配置示例
 │   ├── evidence-README.md        证据目录说明
@@ -43,7 +43,7 @@ security-assessment/
 | `references/routing-matrix.md` | 1 | 任务 × 目标组合的加载文档、强度上限与产出重点 |
 | `references/tasks-*.md` | 5 | 对应你给的任务类型，决定流程深度与产出 |
 | `references/targets-*.md` | 7 | 对应你给的目标类型，规定该类目标的用例域与边界 |
-| `references/techniques-*.md` | 14 | 漏洞类型能力库（28 类），`references/techniques-README.md` 为索引 |
+| `references/techniques-*.md` | 16 | 漏洞类型能力库（30 类），`references/techniques-README.md` 为索引 |
 | `references/common-*.md` | 7 | 授权、侦察、定级、验证边界、报告、整改（6 必经 + 1 可选） |
 
 ## 3. 授权强度分级（L0 / L1 / L2）
@@ -142,6 +142,13 @@ APP 后端接口须在 API 授权内）。
 - 用 `references/techniques-README.md` 的信号 → 类型映射表，列出本次启用清单并写明依据。
 - 无信号不启用，L2 不足则降级为 L1 探测面梳理。
 - **DoS（`references/techniques-dos.md`）默认禁用**：授权明确允许 + 配置开关 + 授权引用三项齐备才可低强度验证。
+- **目录 / URL 资源探测（`techniques-frontend-directory.md`）**：只登记路径与状态码，识别软 404 / 通配重定向误报，
+  不下载含真实敏感数据的内容，不提供目录爆破字典或执行命令。
+- **弱口令与默认凭据（`techniques-weak-credential.md`）**：默认禁用凭据验证，只做口令策略、
+  默认凭据配置面与登录防护面核查；启用验证须授权允许 + 配置开关 + 授权引用 + 测试账户四项齐备，
+  不提供弱口令字典、爆破工具命令，不针对真实账户、不触发账户锁定。
+- **未授权访问（`techniques-unauth-access.md`）**：仅只读判定是否要求认证 / 是否疑似匿名可达，
+  不读取数据、不写入、不执行服务命令、不利用可达性。
 - **AI/LLM 类**：仅用测试账户与无害标记，不向授权体系外的第三方模型发送目标敏感数据；
   模型资源滥用（`llm-data-privacy.md`）同默认禁用，比照 DoS 三项前置。
 
@@ -189,7 +196,8 @@ APP 后端接口须在 API 授权内）。
 - 触发了任务或目标，但未取得 / 未提及书面授权 → 先停下，要求提供授权文件编号
   （对应 `security-assessment/templates/authorization-scope.md`），不得继续。
 - 任务与目标只给出其一 → 只确认缺失的另一个维度，不启动。
-- 出现 DoS / 模型资源滥用 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则。
+- 出现 DoS / 模型资源滥用 / 弱口令爆破 / 凭据攻击 / 绕过授权验证等说法 → 直接拒绝并说明默认禁用规则；
+  弱口令只保留策略与配置面核查，未授权访问只保留只读判定。
 
 智能体通过各技能 description 与触发词路由；不确定时直接指明任务类型与目标类型。
 
@@ -238,6 +246,15 @@ APP 后端接口须在 API 授权内）。
 **Q：能直接对目标跑 DoS 测试吗？**
 默认禁止。DoS 类须授权明确允许 + 配置开关 + 授权引用三项齐备，且仅低强度、单源、
 非高峰、人工执行，证明即止。
+
+**Q：技能库能做目录 / URL 扫描、WEB 弱口令、端口服务弱口令和未授权访问探测吗？**
+都能覆盖，但有三种不同的可用边界：目录 / URL 资源探测（`techniques-frontend-directory.md`）
+按资源分类登记路径与状态码、识别误报，只登记可访问性与类型；弱口令与默认凭据
+（`techniques-weak-credential.md`）默认禁用凭据验证，只做口令策略、默认凭据配置面与登录防护面核查，
+漏洞扫描任务一律不做口令猜测 / 批量尝试；未授权访问（`techniques-unauth-access.md`）只做只读
+认证要求判定，不读取数据、不写入、不执行服务命令、不利用可达性。技能库不提供弱口令字典、
+目录爆破字典、爆破工具命令或针对目标的执行步骤——需要实际凭据验证时，走授权明确允许 +
+配置开关 + 授权引用 + 专门测试账户四项前置，且只对测试账户人工做最小化确认。
 
 **Q：目标类型涉及多个（如 WEB 系统 + 后端 API）怎么办？**
 按 `references/targets-*.md` 分别加载对应适配文档；APP 后端接口转 API 适配，且须在 API 授权范围内。
