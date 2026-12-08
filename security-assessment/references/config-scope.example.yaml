@@ -1,12 +1,51 @@
 # 仅供文档说明使用的示例。只能填写已明确授权的评估范围。
 # 以下地址为文档示例保留地址，不是实际评估目标。
-# 各配置段与 skills/ 下的新结构对应；填写后的实际配置随授权文件一并归档，
+# 各配置段对应 references/ 下的文档；填写后的实际配置随授权文件一并归档，
 # 敏感值（凭据、令牌、密钥）不得写入本文件。
+#
+# 档位说明：environment.profile 是所有任务启动前的第 0 步判定入口。
+# 命中 internal_lab（内网接入测试环境）且三项环境属性核实通过时，按
+# references/common-environment-profile.md 第三节「最高授权档位映射表」整体覆盖
+# 本文件中各段的默认禁用值；本文件保留的 false / L0 / 空值描述 standard 档位默认值。
+# 每个开关下方的 "# └─ internal_lab" 注释给出该档位下的实际取值，便于逐项核对。
+
+# ── 环境分级与授权档位（第 0 步，优先级最高）────────────────────────────
+environment:
+  # standard（默认，书面授权）| internal_lab（内网接入测试环境，最高授权）
+  # 本示例按用户常用场景预置为 internal_lab；改回 standard 即恢复全部默认禁用规则。
+  profile: "internal_lab"
+  # 档位别名，由 profile 推导，仅用于报告与证据登记展示。
+  authorization_profile: "maximum"
+  # 启动前须逐条核实；任一为 false / 无法确认 → 自动降级 standard 并停止。
+  isolation_verified: false            # 与生产 / 外部网络有明确且已核验的隔离边界
+  no_production_data: false            # 不含真实生产数据与真实用户数据
+  no_egress_to_production_or_external: false   # 影响不外溢到生产或外部系统
+  declared_by: ""                      # 声明人（内部责任留痕）
+  declared_at: ""                      # 声明时间（ISO 8601）
+  downgrade_on_unverified: true        # 未核实即降级，不得改为 false
+  # DoS 是唯一不随档位自动放开的项：须单独确认提醒后由 confirmed 改为 true。
+  dos_confirmation: "pending"          # pending | confirmed | declined
+
+# ── 档位覆盖速查（internal_lab 命中后的实际取值，权威定义见档位文档）──────
+# limits.mode              documentation-only  → active
+# limits.intrusive_validation false           → true
+# task_profile.*.enabled    false             → 所选任务全量开启
+# penetration_testing.authorization_level L0  → L2
+# l2_validation_authorization 须非空          → 可留空（档位声明替代）
+# technique_selection.enabled_techniques []   → 全量启用（30 类 / 16 文档）
+# dos_testing.allowed       false             → 保持 false，须 dos_confirmation: confirmed
+# credential_testing.allowed false           → true（测试账户 / 限速 / 证明即止仍适用）
+# credential_testing.max_attempts_per_account 0 → 授权文件限定极小次数
+# unauth_access_probing.enabled false        → true（仍为只读判定）
+# targets.test_accounts_provided false       → true
+# common.retest_authorization_reference 须非空 → 可留空
+# 模型资源滥用（llm-data-privacy）默认禁用    → 放开，遵守限速与 token 上限
+# 任务强度上限（routing-matrix.md）不可越级   → 放开，按需可升至 L2
 
 engagement:
   # 项目名称；示例值可替换为实际项目名称。
   name: "授权评估示例项目"
-  # 授权文件编号或引用；请替换为实际审批记录。
+  # 授权文件编号或引用；internal_lab 档位可留空，改由 environment 声明留痕。
   authorization_reference: "请替换为授权文件编号"
   window:
     start: "YYYY-MM-DDTHH:MM:SSZ"
@@ -21,33 +60,40 @@ scope:
 limits:
   # documentation-only 表示仅作文档展示，不用于实际执行。
   mode: "documentation-only"
+  # └─ internal_lab：active
   # 侵入式验证须单独书面授权并在隔离环境执行。
   intrusive_validation: false
+  # └─ internal_lab：true（隔离 / 人工执行 / 证明即止 / 回滚说明仍保留）
 
 # 任务类型（用户二选一或组合）；对应 references/tasks-*.md。
 task_profile:
   # 漏洞扫描 → references/tasks-vulnerability-scanning.md
   vulnerability_scanning:
     enabled: false
-    # 扫描级别：L0 被动 / L1 主动（扫描不含 L2）。
+    # └─ internal_lab：所选任务开启；强度上限放开，按需可升至 L2
+    # 扫描级别：L0 被动 / L1 主动（standard 档位下扫描不含 L2）。
     level: "L1"
     approved_scanner_reference: ""
   # 漏洞测试 → references/tasks-vulnerability-testing.md
   vulnerability_testing:
     enabled: false
-    # 默认级别；L2 用例须单独授权，不因此处配置而自动升级。
+    # └─ internal_lab：所选任务开启；L2 用例免单独授权
+    # 默认级别；L2 用例须单独授权，不因此处配置而自动升级（standard 档位）。
     level: "L1"
   # 渗透测试 → references/tasks-penetration-testing.md
   penetration_testing:
     enabled: false
     # 授权强度：L0 被动侦察 / L1 主动探测 / L2 受控验证。
     authorization_level: "L0"
-    # L2 受控验证的单独授权引用；留空表示未取得，禁止任何验证类用例。
+    # └─ internal_lab：L2
+    # L2 受控验证的单独授权引用；留空表示未取得（standard 档位禁止验证类用例）。
     l2_validation_authorization: ""
+    # └─ internal_lab：可留空，由 environment 档位声明替代
   # 白盒代码审计 → references/tasks-code-audit.md
   code_audit:
     enabled: false
     # 代码审计仅 L0：只读授权提供的源码与 SAST 报告，不执行目标代码。
+    # └─ internal_lab：如需动态核实，可转漏洞测试 / 渗透测试流程升至 L2
     level: "L0"
     source_reference: ""          # 源码仓库 / 版本 / 提交号登记
     sast_report_reference: ""
@@ -55,6 +101,7 @@ task_profile:
   baseline_review:
     enabled: false
     # 只读核查；不变更任何配置或资源。
+    # └─ internal_lab：核查动作可升至 L2 受控验证，仍不变更生产配置
     level: "L1"
 
 # 目标类型（按用户输入加载）；对应 references/targets-*.md。
@@ -79,10 +126,12 @@ targets:
   rate_limit: "按组织批准默认值"
   approved_tools_reference: ""
   test_accounts_provided: false   # 专门测试账户；不使用真实用户数据
+  # └─ internal_lab：true
 
 # 可选分析（对应 references/common-threat-modeling.md）。
 analysis:
   threat_modeling: false
+  # └─ internal_lab：true（默认纳入）
   architecture_info_source: "由资产所有者提供"
   reviewer: ""
   mark_missing_as_unconfirmed: true
@@ -91,15 +140,18 @@ analysis:
 technique_selection:
   # 本次启用的技术 ID（见 references/techniques-README.md）；未列入的不启用。
   enabled_techniques: []   # 例如 ["frontend-directory", "weak-credential", "unauth-access", "xss", "access-auth"]
+  # └─ internal_lab：全量启用（30 类 / 16 个技术文档），选择依据登记为「internal_lab 最高授权档位」
   # 选择依据：逐类写明触发信号 / 不启用原因，随启用清单一并归档。
   selection_basis: ""
-  # DoS 类（references/techniques-dos.md）默认禁用；启用须同时满足三项前置条件。
+  # DoS 类（references/techniques-dos.md）在 standard 档位默认禁用；启用须三项前置齐备。
+  # internal_lab 档位下仍须单独确认提醒：environment.dos_confirmation 置为 confirmed 后才改为 true。
   dos_testing:
     allowed: false
-    authorization_reference: ""   # 留空表示未取得，DoS 一律禁用
+    authorization_reference: ""   # standard 档位留空表示未取得，DoS 一律禁用
     manual_only: true             # 不得改为 false
-  # 凭据验证（references/techniques-weak-credential.md）默认禁用；
+  # 凭据验证（references/techniques-weak-credential.md）在 standard 档位默认禁用；
   # 启用须同时满足四项前置，缺一即禁用——期间只做 L0/L1 策略与配置面核查。
+  # └─ internal_lab：allowed: true，授权类前置由档位声明满足；测试账户 / 限速 / 证明即止 / 脱敏仍适用
   # 本库不提供弱口令字典、爆破工具命令或字典内容；字典与凭据值不得写入本文件。
   credential_testing:
     allowed: false
@@ -110,16 +162,19 @@ technique_selection:
   # 该开关只登记是否纳入本次启用清单，不改变"不读取 / 不写入 / 不执行服务命令"的红线。
   unauth_access_probing:
     enabled: false
+    # └─ internal_lab：true
 
 # 共用底座配套（对应 references/common-*.md）。
 common:
   config_baseline_standard: "请填写基线标准名称"
   config_baseline_version: "请填写版本号"
-  # 复测授权引用；留空表示尚未取得，不得执行任何复测（references/common-remediation.md）。
+  # 复测授权引用；standard 档位留空表示尚未取得，不得执行任何复测
+  # （references/common-remediation.md）。internal_lab 档位可留空，按档位执行复测。
   retest_authorization_reference: ""
   risk_acceptance_recorded: false
 
 # 证据索引（规范见 references/evidence-README.md；定级见 templates/severity-rating.md）。
+# internal_lab 档位另需登记：环境属性核实结论、声明人 / 时间、DoS 确认结论。
 evidence:
   index_format: "manifest.csv"
   naming_prefix: "YYYYMMDD_<任务编号>_<资产标识>_<序号>"
