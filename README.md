@@ -4,6 +4,9 @@
 
 本目录用于整理经授权，或经核实的内网接入测试环境最高授权档位下的安全评估流程、辅助资料和交付成果。
 
+> **项目仓库**：https://github.com/wangyi0127/security-assessment-skills
+> 克隆命令：`git clone https://github.com/wangyi0127/security-assessment-skills.git`
+
 ## 安全与授权
 
 - **第 0 步先判环境授权档位**：`standard`（默认）仅评估书面授权明确涵盖的资产；
